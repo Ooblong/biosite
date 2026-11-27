@@ -50,7 +50,9 @@ for (const site of sites) {
     await page.evaluate(async () => { if (window.BIO_QA) await window.BIO_QA(); });
     await page.waitForTimeout(400);
     const text = await page.evaluate(() => document.body.innerText + ' ' + [...document.querySelectorAll('*')].map(e => e.textContent).join(' ').slice(0, 1e6));
-    const missing = NEED.filter(s => !text.includes(s));
+    // site 27 dropped the "Something new" card on purpose and shows My Creative Work instead
+    const need = site === '27-ivory' ? NEED.filter(s => s !== 'Something new' && s !== 'Desktop only').concat('My Creative Work') : NEED;
+    const missing = need.filter(s => !text.includes(s));
     if (missing.length) issues.push('missing content: ' + missing.join(', '));
     const parts = await page.evaluate(() => ({
       nl: document.querySelectorAll('form.k-form').length,

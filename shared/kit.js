@@ -141,11 +141,28 @@
     ['garden-morning.jpg', 'photo', 'Home'], ['birthday-cake.jpg', 'photo', 'Home'], ['desert-road.mp4', 'video', 'Trips'],
     ['lake-house.jpg', 'photo', 'Home'], ['snow-day.mp4', 'video', 'Home'], ['festival-lights.jpg', 'photo', 'Trips']
   ];
+  /* sample photos from Unsplash (free Unsplash License), used when a site sets data-demo="photos".
+     Picked in soft ivory and beige tones. [photo id, photographer, file name, type, folder] */
+  const PHOTOS = [
+    ['1622707402142-17e743e6c489', 'Annie Spratt', 'meadow-walk.jpg', 'photo', 'Trips'],
+    ['1538534658409-30f2502cb010', 'Orkhan Musayev', 'white-museum.mp4', 'video', 'Trips'],
+    ['1570451488142-71d08e1511e3', 'Patrick Langwallner', 'pampas-grass.jpg', 'photo', 'Home'],
+    ['1704358826048-04d97dde2f96', 'Georgia de Lotz', 'birthday-cake.jpg', 'photo', 'Home'],
+    ['1617030524834-4a20aca6cd91', 'Priscilla Du Preez', 'sand-ripples.mp4', 'video', 'Trips'],
+    ['1661264083807-5e6a54fb12da', 'Parrish Freeman', 'cream-building.jpg', 'photo', 'Trips']
+  ];
+  const photo = (i, w) => `<img src="https://images.unsplash.com/photo-${PHOTOS[i][0]}?w=${w}&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async">`;
   function demo(el) {
     const shot = S.product.screenshot;
     el.classList.add('pg');
     if (shot) { el.innerHTML = `<img class="pg-shot" src="${esc(asset(shot))}" alt="${esc(S.product.name)} screenshot">`; return; }
-    const stars = new Set([0, 6]);
+    // data-demo="photos": real sample photos instead of drawn scenes; data-max: how many files to show
+    const real = el.dataset.demo === 'photos';
+    const SRC = real ? PHOTOS.map(p => [p[2], p[3], p[4]]) : ITEMS;
+    const all = SRC.slice(0, Math.min(+el.dataset.max || SRC.length, SRC.length));
+    const pic = (i, w, h) => real ? photo(i, w) : art(i, w, h);
+    const stars = new Set([0, 6].filter(i => i < all.length));
+    if (real) stars.add(3);
     const st = { q: '', type: 'all', open: -1 };
     const uid = ++n;
     el.innerHTML = `<div class="pg-top"><span class="pg-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pg-title">${esc(S.product.name)}</span><span class="pg-tag">Illustrative preview</span></div>
@@ -155,19 +172,19 @@
       <div class="pg-view" hidden></div>`;
     const grid = $('.pg-grid', el), count = $('.pg-count', el), view = $('.pg-view', el);
     function list() {
-      return ITEMS.map((x, i) => ({ i, name: x[0], type: x[1], folder: x[2] })).filter(x =>
+      return all.map((x, i) => ({ i, name: x[0], type: x[1], folder: x[2] })).filter(x =>
         (st.type === 'all' || (st.type === 'star' ? stars.has(x.i) : x.type === st.type)) &&
         (!st.q || (x.name + ' ' + x.folder).toLowerCase().includes(st.q)));
     }
     function draw() {
       const L = list();
-      grid.innerHTML = L.map(x => `<div class="pg-cell"><button type="button" class="pg-tile" data-i="${x.i}" aria-label="Open ${esc(x.name)}">${art(x.i)}${x.type === 'video' ? '<span class="pg-play" aria-hidden="true">▶</span>' : ''}</button><button type="button" class="pg-star" data-s="${x.i}" aria-pressed="${stars.has(x.i)}" aria-label="Star ${esc(x.name)}">${stars.has(x.i) ? '★' : '☆'}</button></div>`).join('') || `<p class="pg-empty">No sample files match. Try “trips”.</p>`;
-      count.textContent = `${L.length} of ${ITEMS.length} sample files`;
+      grid.innerHTML = L.map(x => `<div class="pg-cell"><button type="button" class="pg-tile" data-i="${x.i}" aria-label="Open ${esc(x.name)}">${pic(x.i, 240)}${x.type === 'video' ? '<span class="pg-play" aria-hidden="true">▶</span>' : ''}</button><button type="button" class="pg-star" data-s="${x.i}" aria-pressed="${stars.has(x.i)}" aria-label="Star ${esc(x.name)}">${stars.has(x.i) ? '★' : '☆'}</button></div>`).join('') || `<p class="pg-empty">No sample files match. Try “trips”.</p>`;
+      count.textContent = `${L.length} of ${all.length} sample files`;
     }
     function show(i) {
-      const x = ITEMS[i]; st.open = i;
+      const x = all[i]; st.open = i;
       view.hidden = false;
-      view.innerHTML = `<div class="pg-art">${art(i, 640, 420)}</div><div class="pg-meta"><strong>${esc(x[0])}</strong><span>${esc(x[2])} · ${x[1]}</span></div><button type="button" class="pg-close">Back to grid</button>`;
+      view.innerHTML = `<div class="pg-art">${pic(i, 720, 420)}</div><div class="pg-meta"><strong>${esc(x[0])}</strong><span>${esc(x[2])} · ${x[1]}${real ? ` · Photo: ${esc(PHOTOS[i][1])} on Unsplash` : ''}</span></div><button type="button" class="pg-close">Back to grid</button>`;
       $('.pg-close', view).focus();
     }
     el.addEventListener('input', e => { if (e.target.matches('.pg-search')) { st.q = e.target.value.trim().toLowerCase(); draw(); } });

@@ -40,12 +40,17 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 14
   <button type="button" data-w="440" data-h="956" data-r="62" aria-pressed="false">iPhone 16 Pro Max</button>
   <button type="button" data-w="375" data-h="667" data-r="0" data-se aria-pressed="false">iPhone SE</button>
 </div>
+<div class="bar" role="group" aria-label="Site">
+  <b>Site</b>
+  <button type="button" class="site" data-site="26-notes" aria-pressed="false">26 Notes</button>
+  <button type="button" class="site" data-site="27-ivory" aria-pressed="false">27 Ivory</button>
+</div>
 <p class="note">The black frame is only a guide to the iPhone screen size. It won't appear on the real site.</p>
 <div class="stage" id="stage">
   <div class="phone" id="phone">
     <div class="screen">
       <div class="status" aria-hidden="true"><span>9:41</span><i><b></b><b></b></i></div>
-      <iframe id="site" src="../sites/26-notes/" title="Sairah González notes site at iPhone size"></iframe>
+      <iframe id="site" title="Sairah González site at iPhone size"></iframe>
       <i class="island" aria-hidden="true"></i><i class="home" aria-hidden="true"></i>
     </div>
   </div>
@@ -77,11 +82,24 @@ site.addEventListener('load', () => {
     const st = site.contentDocument.createElement('style');
     st.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}';
     site.contentDocument.head.append(st);
+    // status bar takes the site's own top colour, as Safari does
+    const tc = site.contentDocument.querySelector('meta[name=theme-color]');
+    document.querySelector('.screen').style.background = tc ? tc.content : '';
   } catch (e) {}
 });
-document.querySelectorAll('.bar button').forEach(b => b.addEventListener('click', () => set(b)));
+const phones = document.querySelectorAll('.bar button:not(.site)'), sites = document.querySelectorAll('.bar .site');
+phones.forEach(b => b.addEventListener('click', () => set(b)));
+// which site to show: ?site=27-ivory, remembered in the address bar
+function pick(id) {
+  sites.forEach(x => x.setAttribute('aria-pressed', x.dataset.site === id));
+  site.src = `../sites/${id}/`;
+  history.replaceState(null, '', `?site=${id}`);
+}
+sites.forEach(b => b.addEventListener('click', () => pick(b.dataset.site)));
 addEventListener('resize', fit);
-set(document.querySelector('.bar button'));
+set(phones[0]);
+const want = new URLSearchParams(location.search).get('site');
+pick(/^\d\d-[a-z-]+$/.test(want || '') ? want : '26-notes');
 </script>
 </body>
 </html>

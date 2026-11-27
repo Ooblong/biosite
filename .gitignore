@@ -4,3 +4,6 @@ node_modules
 # copy of someone else's design post, kept for reference only
 concepts/ref/
 .impeccable/
+
+# local preview settings for the Claude app
+.claude/

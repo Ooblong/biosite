@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sairah González</title>
+<meta name="description" content="Sairah González. Get My Photo Gallery, a free desktop app.">
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="../../shared/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/kit.css">
+<style>
+/* Ivory: a portrait dissolving into warm ivory fog, with frosted-glass pills */
+:root{--ivory:#f4efe5;--cream:#ebe3d4;--sand:#dfd3bf;--ink:#2c271f;--muted:#776e60;--glass:rgba(255,252,246,.42);--rim:rgba(255,255,255,.7);
+--k-bg:#f6f2ea;--k-fg:#2c271f;--k-muted:#776e60;--k-accent:#2c271f;--k-on:#f6f2ea;--k-line:rgba(44,39,31,.22);--k-field:rgba(255,255,255,.55);--btn-r:10px;--k-r:var(--btn-r);--k-font:Manrope,system-ui,sans-serif;--k-display:"Instrument Serif",serif;--k-dlg-r:28px}
+*{box-sizing:border-box}
+html{background:var(--ivory)}
+/* page scrollbar: a slim warm-taupe pill, no track and no arrow buttons, so it sits quietly on the ivory.
+   Chrome/Edge/Safari use the ::-webkit-scrollbar rules (they ignore them if scrollbar-color is set);
+   Firefox gets the standard thin version. */
+::-webkit-scrollbar{width:10px;height:10px;background:transparent}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-thumb{background:rgba(44,39,31,.22);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(44,39,31,.38)}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:rgba(44,39,31,.24) transparent}}
+body{margin:0;min-height:100dvh;color:var(--ink);font:500 15px/1.45 Manrope,system-ui,sans-serif;background:linear-gradient(180deg,#f6f2ea 0%,#efe8db 45%,#e4d9c6 100%) fixed;overflow-x:hidden}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{position:relative;max-width:460px;margin:0 auto;padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+
+/* hero: the portrait, softened and fading into the page */
+.hero{position:relative;height:min(46vh,400px);margin:0 -16px;overflow:hidden;
+ -webkit-mask:linear-gradient(#000 45%,transparent 98%);mask:linear-gradient(#000 45%,transparent 98%)}
+.hero img{position:absolute;left:50%;top:0;width:min(118%,560px);height:auto;transform:translateX(-50%);filter:blur(2.5px) saturate(.85) sepia(.1) brightness(1.03)}
+.hero img.ghost{filter:blur(12px) saturate(.7) sepia(.2);opacity:.6;transform:translateX(-38%);mix-blend-mode:soft-light}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 30%,transparent 35%,rgba(244,239,229,.8) 85%)}
+.hero.in img:first-child{animation:focus 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes focus{from{filter:blur(18px) saturate(.6) sepia(.2)}}
+
+.id{position:relative;margin-top:-80px;text-align:center}
+.av{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font:400 34px "Instrument Serif",serif;background:var(--cream);box-shadow:0 0 0 3px rgba(255,255,255,.75),0 10px 30px rgba(80,60,30,.18)}
+.av img{width:100%;height:100%;object-fit:cover}
+.name{margin:0;font:400 clamp(52px,16vw,70px)/.95 "Instrument Serif",serif;letter-spacing:-.015em}
+.bio{margin:12px auto 0;max-width:32ch;color:var(--muted);font-size:15px}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* frosted glass */
+.glass,.pills .k-soc{background:var(--glass);border:1px solid var(--rim);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(90,70,40,.07)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.pills .k-soc{width:44px;height:44px;border-radius:50%}
+.pills .k-soc svg{width:18px;height:18px}
+
+.lab{margin:34px 0 10px;text-align:center;font-size:14px;font-weight:600;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+/* feathered edges: bubbles fade out on whichever side has more to scroll to */
+.chips{--l:0px;--r:0px;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);transition:--l .25s,--r .25s}
+.chips.more-l{--l:44px}.chips.more-r{--r:44px}
+.chips.glide{scroll-snap-type:none} /* snapping would fight the slow glide */
+.chips .track{display:flex;gap:8px;flex:none;will-change:transform}
+@property --l{syntax:"<length>";inherits:false;initial-value:0px}
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+.chip{flex:none;scroll-snap-align:start;min-width:96px;padding:10px 14px;border-radius:18px}
+.chip small{display:block;font-size:12px;color:var(--muted)}
+.chip b{display:block;margin-top:2px;font-size:17px;font-weight:600}
+
+.card{margin-top:12px;padding:18px;border-radius:28px}
+.pg{--pg-bg:#fbf8f2;--pg-fg:#2c271f;--pg-mut:#776e60;--pg-line:#e4dccd;--pg-acc:#2c271f;--pg-on:#fbf8f2;--pg-r:18px;--pg-tile-r:10px;--pg-font:Manrope,sans-serif;border:0}
+.pg-chips button,.pg-close{border-radius:var(--btn-r)} /* one corner radius for every button */
+.pg-meta{flex-direction:column;gap:2px}.pg-meta span{white-space:normal} /* room for the photo credit */
+.pg-tools>label,.pg-search,.pg-tag{display:none}
+.pg-title{margin-left:auto} /* window dots on the left, app name on the right */
+/* file count hidden from view, still read out by screen readers when a filter changes */
+.pg-count{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pg-grid{padding-bottom:10px} /* no search bar here: the filter chips are enough */
+.pname{margin:16px 0 4px;font:400 36px/1 "Instrument Serif",serif}
+.desc{margin:0;color:var(--muted)}
+.get{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:16px;font-weight:700;font-size:16px;color:var(--ivory);background:var(--ink);border:0;border-radius:var(--btn-r);cursor:pointer;transition:transform .15s ease}
+.get:active{transform:scale(.98)}
+.small{margin:10px 2px 0;font-size:13px;color:var(--muted)}
+.card [data-details]{margin:10px 0 0;padding-left:18px;font-size:14px}
+
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links>*{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:86px;padding:14px;border-radius:20px;text-align:left;text-decoration:none;color:inherit;font:inherit;cursor:pointer}
+.links b{font:400 23px/1.05 "Instrument Serif",serif}
+.links small{font-size:12px;color:var(--muted)}
+.links>:last-child:nth-child(odd){grid-column:1/-1} /* an odd one out fills the row */
+.more[hidden]{display:none}
+
+/* My Creative Work: three cards, each with its own small drawn preview (no stand-in photos) */
+.work-h{margin:44px 0 4px;text-align:center;font:400 38px/1 "Instrument Serif",serif}
+.work-p{margin:0 auto 16px;max-width:30ch;text-align:center;color:var(--muted)}
+.wk{position:relative;margin-top:12px;padding:16px;border-radius:28px;overflow:hidden}
+.wk h3{margin:0;font:400 28px/1.02 "Instrument Serif",serif}
+.wk p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 18px;font:700 14px Manrope,sans-serif;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.6);border:1px solid var(--rim);border-radius:var(--btn-r);cursor:pointer;transition:transform .15s ease,background .2s}
+.cta:after{content:"→";transition:transform .2s ease}
+.cta:hover:after{transform:translateX(3px)}
+.cta:active{transform:scale(.97)}
+/* web: a floating MacBook, top right. Layers: floor shadow, screenshot (in perspective), laptop body.
+   Swap the screen by replacing shared/work/web-screen.jpg (any 1512 × 982 screenshot). */
+.wk.web{display:grid;grid-template-columns:minmax(0,1fr) 62%;grid-template-areas:"t mac" "d d" "c c";column-gap:4px;padding-top:18px}
+.wk.web h3{grid-area:t;align-self:end;padding-bottom:4px} /* heading sits low, beside the laptop base */
+.wk.web p{grid-area:d;margin-top:2px}
+.wk.web .cta{grid-area:c;justify-content:center;width:100%}
+.wk.web{overflow:visible;margin-top:52px} /* lets the laptop break out of the card's top-right corner */
+.mac{grid-area:mac;position:relative;aspect-ratio:1270/1130;margin:-10px -12px -70px 0;translate:50px -62px}
+@media(max-width:359px){.mac{translate:36px -58px}} /* small phones: keep the lid corner on screen */
+.mac>*,.mac-fl>*{position:absolute;inset:0;width:100%;height:100%}
+.mac-sh{-webkit-mask:linear-gradient(90deg,#000 62%,transparent 90%);mask:linear-gradient(90deg,#000 62%,transparent 90%);transform-origin:68% 84%;animation:mac-sh 5.5s ease-in-out infinite}
+.mac-fl{animation:mac-fl 5.5s ease-in-out infinite}
+.mac-scr{width:1512px!important;height:982px!important;transform-origin:0 0;object-fit:cover;object-position:top;border-radius:44px} /* rounded like the screen, so no square corner pokes past the lid */
+@keyframes mac-fl{50%{transform:translateY(-5px)}}
+@keyframes mac-sh{50%{transform:scale(.96);opacity:.78}}
+/* veya: three floating Polaroids breaking out of the top-right corner, like the laptop on Web Design */
+.wk.veya{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t pol" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:52px}
+.wk.veya h3{grid-area:t;align-self:end;padding-bottom:4px}
+.wk.veya p{grid-area:d;margin-top:2px}
+.wk.veya .cta{grid-area:c;justify-content:center;width:100%}
+.pols{grid-area:pol;position:relative;height:150px;margin:0 -12px -40px 0;translate:14px -50px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+/* a printed photo: warm ivory card stock, thicker bottom border, faint sheen, layered cast shadow */
+.pol{--tilt:0deg;position:absolute;width:86px;margin:0;padding:6px 6px 22px;border-radius:2px;
+ background:linear-gradient(165deg,#fffdf8 0%,#f7f1e5 60%,#efe6d5 100%);
+ box-shadow:0 1px 1px rgba(60,45,25,.14),0 6px 10px -4px rgba(60,45,25,.22),0 18px 26px -12px rgba(60,45,25,.28);
+ transform:rotate(var(--tilt));animation:pol 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.pol:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.5),transparent 35%)}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e9e1d2;filter:saturate(.9) contrast(.97)}
+.p1{--tilt:-11deg;left:2px;top:30px;--d:-1.2s;animation-duration:6.4s}
+.p2{--tilt:3deg;left:58px;top:2px;z-index:2;--d:-3.1s;animation-duration:5.6s}
+.p3{--tilt:13deg;left:108px;top:36px;z-index:1;--d:-.4s;animation-duration:7s}
+@keyframes pol{50%{transform:translateY(-5px) rotate(var(--tilt));box-shadow:0 1px 1px rgba(60,45,25,.1),0 9px 14px -5px rgba(60,45,25,.18),0 26px 32px -14px rgba(60,45,25,.22)}}
+@media(hover:hover) and (min-width:760px){.wk.veya:hover .pols{transform:perspective(700px) rotateX(7deg) rotateY(-9deg)}}
+@media(max-width:359px){.wk.veya{grid-template-columns:minmax(0,1fr) 170px}.pols{scale:.88;transform-origin:100% 0;translate:-2px -46px}}
+/* art: an open sketchbook floating out of the top-right corner, with a pencil; pages turn on their own.
+   Pages are built from thin strips that each bend a little more than the last, so a turning page curls. */
+.wk.art{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t sk" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:52px}
+.wk.art h3{grid-area:t;align-self:end;padding-bottom:4px}
+.wk.art p{grid-area:d;margin-top:2px}
+.wk.art .cta{grid-area:c;justify-content:center;width:100%}
+.skb{grid-area:sk;position:relative;height:166px;margin:0 -12px -40px 0;translate:16px -54px;perspective:640px}
+.sk-fl{position:absolute;inset:0;transform-style:preserve-3d;animation:sk-fl 6.2s ease-in-out infinite}
+.sk-book{--W:86px;--H:118px;position:absolute;left:50%;top:50%;width:calc(var(--W)*2);height:var(--H);margin:calc(var(--H)/-2) 0 0 calc(var(--W)*-1);transform-style:preserve-3d;transform:rotateX(50deg) rotateZ(-14deg)}
+/* cover board and the block of page edges */
+.sk-cover{position:absolute;inset:-4px -5px;border-radius:4px;background:linear-gradient(170deg,#b3a084,#9b8769);box-shadow:inset 0 0 0 1px rgba(40,30,15,.18);transform:translateZ(-1px)}
+/* the block of page edges (shaped to the bowed paper by sketchbook()) */
+.sk-edge{position:absolute;left:0;transform-origin:50% 0;transform:rotateX(90deg);background:repeating-linear-gradient(#fbf7ee 0 .7px,#d9ccb6 .7px 1.25px)}
+.sk-end{position:absolute;top:0;transform-origin:0 0;transform:rotateY(-90deg);background:repeating-linear-gradient(90deg,#f7f1e4 0 .7px,#d3c5ad .7px 1.25px)}
+/* paper: warm ivory, a fine grain, and the bow toward the spine */
+.st>i{background-color:#fbf7ef;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* a drawing on a page: tipped in with a margin, multiplied onto the paper */
+.sk-art{position:absolute;inset:7px 7px 9px}
+.sk-art img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:sepia(.18) contrast(.96) brightness(1.02)}
+/* the turning page: a chain of strips, each rotating a little from the previous one */
+.sk-turn{position:absolute;left:var(--W);top:0;transform-style:preserve-3d}
+.sk-t{transform:translateZ(.6px)} /* the turning page rests just above the right-hand page */
+.st{will-change:transform;position:absolute;left:0;top:0;width:calc(var(--W)/12);height:var(--H);transform-origin:0 50%;transform-style:preserve-3d}
+.st .st{left:100%}
+.st>i{position:absolute;inset:0 -.6px 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.st>i.b{transform:rotateY(180deg)}
+.st>i>.pf{position:absolute;top:0;width:var(--W);height:var(--H)}
+.st>i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(58 44 26 / calc(var(--s0,0) + var(--cast,0))),rgb(58 44 26 / calc(var(--s1,0) + var(--cast,0))))}
+.st>i:before{content:"";position:absolute;inset:0;background:#fff;opacity:var(--h,0);z-index:1;mix-blend-mode:soft-light}
+/* soft cast shadows on the card */
+.sk-sh{position:absolute;left:50%;top:50%;width:172px;height:118px;margin:-59px 0 0 -86px;border-radius:8px;background:rgba(70,52,30,.34);filter:blur(10px);transform:translate(10px,26px) rotateX(50deg) rotateZ(-14deg) scale(.96);animation:sk-sh 6.2s ease-in-out infinite}
+.sk-pen{position:absolute;left:22px;top:146px;width:112px;height:11px;transform:rotate(-15deg);animation:sk-pen 5.3s ease-in-out infinite;animation-delay:-2.2s}
+.sk-pen svg{display:block;width:100%;height:100%;overflow:visible}
+.sk-pen:after{content:"";position:absolute;left:8px;right:6px;top:15px;height:5px;border-radius:50%;background:rgba(70,52,30,.32);filter:blur(4px);z-index:-1;animation:sk-pensh 5.3s ease-in-out infinite;animation-delay:-2.2s}
+@keyframes sk-fl{50%{transform:translateY(-5px)}}
+@keyframes sk-sh{50%{opacity:.75;filter:blur(13px)}}
+@keyframes sk-pen{50%{transform:translateY(-5px) rotate(-13.5deg)}}
+@keyframes sk-pensh{50%{opacity:.6;transform:translateY(5px) scaleX(.92)}}
+@media(max-width:359px){.wk.art{grid-template-columns:minmax(0,1fr) 170px}.skb{scale:.86;transform-origin:100% 0;translate:0 -50px}}
+/* "Get it free" pop-up: email field on top, full-width "Email me the app" button below */
+.k-get .k-row,.news .k-row{flex-direction:column} /* same stacked layout for the Get updates sign-up */
+.k-get .k-in,.k-get .k-btn,.news .k-in,.news .k-btn{flex:none;width:100%}
+.k-get .k-free{margin-right:6px} /* a little air between "Free" and "Desktop HTML app" */
+.k-get h2+p{display:none} /* no "I'll email you the app." line: the button says it */
+.k-get h2{margin-bottom:16px}
+.news{margin-top:28px}
+.news h2{margin:0 0 6px;font:400 32px/1 "Instrument Serif",serif}
+.news p{margin:0 0 14px;color:var(--muted)}
+
+footer{margin-top:22px;text-align:center;font-size:13px;color:var(--muted)}
+.foot{display:flex;justify-content:center;flex-wrap:wrap;gap:0 18px}
+.foot a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--ink);text-decoration:none}
+footer p{margin:4px 0 0}
+
+@media(min-width:760px){.hero{height:min(56vh,480px)}}
+@media(prefers-reduced-motion:reduce){.hero.in img,.rise,.mac-sh,.mac-fl,.pol,.sk-fl,.sk-sh,.sk-pen,.sk-pen:after{animation:none}.wk.veya:hover .pols{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hero in" id="hero" aria-hidden="true"></div>
+    <div class="id">
+      <div class="av rise" data-av style="--d:250ms"></div>
+      <h1 class="name rise" data-t="person.name" style="--d:350ms"></h1>
+      <p class="bio rise" data-t="person.bio" style="--d:450ms"></p>
+      <div class="pills rise" data-soc style="--d:550ms"></div>
+    </div>
+  </header>
+
+  <main>
+    <p class="lab" data-t="product.name"></p>
+    <div class="chips" aria-label="At a glance">
+      <div class="chip glass"><small>Price</small><b data-t="product.price"></b></div>
+      <div class="chip glass"><small>Cloud storage</small><b>None</b></div>
+      <div class="chip glass"><small>Subscription</small><b>None</b></div>
+      <div class="chip glass"><small>Runs on</small><b>Computer</b></div>
+    </div>
+
+    <section class="card glass" aria-labelledby="pn">
+      <div data-demo="photos" data-max="6"></div>
+      <h2 class="pname" id="pn" data-t="product.name"></h2>
+      <p class="desc" data-t="product.description"></p>
+      <ul data-details></ul>
+      <button type="button" class="get" data-get>Get it free</button>
+      <!-- the desktop-only note shows in the "Get it free" pop-up instead -->
+    </section>
+
+    <!-- Links: only shows items that have a url in shared/content.js (resources, apps, prompts, guides...).
+         Hidden while none are live. -->
+    <section class="more" id="more" aria-labelledby="ml" hidden>
+      <p class="lab" id="ml">More from me</p>
+      <div class="links" id="links"></div>
+    </section>
+
+    <section aria-labelledby="wh">
+      <h2 class="work-h" id="wh">My Creative Work</h2>
+      <p class="work-p">Besides apps, I design websites, create content and make art.</p>
+      <div id="work"></div>
+    </section>
+
+    <section class="card glass news" aria-labelledby="nh">
+      <h2 id="nh">Get updates</h2>
+      <p data-t="newsletter.intro"></p>
+      <div data-form="newsletter"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot"><a data-contact>Contact</a><a data-privacy>Privacy policy</a></div>
+    <p data-t="footer.credit"></p>
+  </footer>
+</div>
+<script src="../../shared/content.js"></script>
+<script src="../../shared/kit.js"></script>
+<script>
+const {$,S,link,esc}=BIO;
+const src = S.person.avatar ? '../../' + S.person.avatar : '';
+if (src) $('#hero').innerHTML = `<img src="${esc(src)}" alt=""><img class="ghost" src="${esc(src)}" alt="">`;
+const chips = $('.chips');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (still) {
+  // no gliding: a plain swipeable row whose edges fade on the side with more to see
+  const edges = () => {
+    const end = chips.scrollWidth - chips.clientWidth;
+    chips.classList.toggle('more-l', chips.scrollLeft > 2);
+    chips.classList.toggle('more-r', chips.scrollLeft < end - 2);
+  };
+  chips.addEventListener('scroll', edges, { passive: true });
+  addEventListener('resize', edges);
+  edges();
+} else {
+  // endless glide: two hidden copies of the bubbles follow the real ones, and the row
+  // quietly jumps back by one set's width, so it loops without a seam. Swiping works too.
+  const set = [...chips.children];
+  // the bubbles sit on an inner track: the scroll handles whole pixels, the track's
+  // GPU shift handles the fraction in between, so the glide never steps
+  const track = document.createElement('div'); track.className = 'track';
+  set.forEach(c => track.append(c));
+  for (let k = 0; k < 2; k++) set.forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); track.append(d); });
+  chips.append(track);
+  chips.classList.add('glide', 'more-l', 'more-r');
+  let setW = 0, pos = 0, last = 0, hold = 0, seen = true, v = 0, whole = -1;
+  const SPEED = 12; // px per second: very slow
+  const measure = () => { setW = track.children[set.length].offsetLeft - track.children[0].offsetLeft; };
+  const wrap = () => { if (pos < setW * .5) pos += setW; else if (pos > setW * 1.5) pos -= setW; };
+  const paint = () => {
+    const w = Math.floor(pos);
+    if (w !== whole) { whole = w; chips.scrollLeft = w; }
+    track.style.transform = `translate3d(${-(pos - w).toFixed(3)}px,0,0)`;
+  };
+  measure(); pos = setW; paint(); // starts lined up exactly like before
+  // pause while the visitor touches or scrolls it, then ease back in from where they left it
+  const pause = () => { hold = performance.now() + 2500; v = 0; track.style.transform = ''; };
+  ['pointerdown', 'touchstart', 'wheel'].forEach(t => chips.addEventListener(t, pause, { passive: true }));
+  chips.addEventListener('scroll', () => { if (performance.now() < hold) { pos = whole = chips.scrollLeft; const before = pos; wrap(); if (pos !== before) paint(); } }, { passive: true });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(chips);
+  addEventListener('resize', () => { const f = pos / (setW || 1); measure(); pos = f * setW; whole = -1; paint(); });
+  const tick = now => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    if (seen && !document.hidden && now > hold) {
+      v += (SPEED - v) * Math.min(1, dt / 900); // gentle ease back up to speed
+      pos += v * dt / 1000; wrap(); paint();
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+// My Creative Work: the button links out once a url is added in shared/content.js, until then it says so
+const cta = w => w.url
+  ? `<a class="cta" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.cta)}</a>`
+  : `<button type="button" class="cta" data-unset="${esc(w.title)} link">${esc(w.cta)}</button>`;
+const art = {
+  web: `<div class="mac" aria-hidden="true"><img class="mac-sh" src="../../shared/work/macbook-shadow.webp" alt="" decoding="async"><div class="mac-fl"><img class="mac-scr" src="../../shared/work/web-screen.jpg" alt="" decoding="async"><img src="../../shared/work/macbook.webp" alt="" decoding="async"></div></div>`,
+  // Veya: three floating Polaroids. Each photo is set in shared/content.js (work → veya → images)
+  veya: w => (w.images || []).length
+    ? `<div class="pols" aria-hidden="true">${w.images.slice(0, 3).map((src, i) => `<figure class="pol p${i + 1}"><img src="${/^https?:/.test(src) ? esc(src) : '../../' + esc(src)}" alt="" loading="lazy" decoding="async"></figure>`).join('')}</div>` : '',
+  // Art: an open sketchbook and a pencil; the pages are filled in by sketchbook() below
+  art: w => (w.images || []).length >= 2 ? `<div class="skb" aria-hidden="true"><div class="sk-sh"></div><div class="sk-fl"><div class="sk-book">
+      <div class="sk-cover"></div></div></div>
+    <div class="sk-pen"><svg viewBox="0 0 118 12"><defs>
+      <linearGradient id="pb" x2="0" y2="1"><stop offset="0" stop-color="#f6ecda"/><stop offset=".34" stop-color="#ead8b9"/><stop offset=".35" stop-color="#dcc6a1"/><stop offset=".68" stop-color="#ccb18a"/><stop offset=".69" stop-color="#b99e78"/><stop offset="1" stop-color="#a48862"/></linearGradient>
+      <linearGradient id="pf" x2="0" y2="1"><stop offset="0" stop-color="#f1efe9"/><stop offset=".45" stop-color="#c9c4ba"/><stop offset="1" stop-color="#8f897d"/></linearGradient>
+      <linearGradient id="pe" x2="0" y2="1"><stop offset="0" stop-color="#ecd2c4"/><stop offset="1" stop-color="#c79f8c"/></linearGradient>
+      <linearGradient id="pw" x2="0" y2="1"><stop offset="0" stop-color="#f3e3c8"/><stop offset="1" stop-color="#d2b48c"/></linearGradient></defs>
+      <rect x="0" y="1.2" width="9" height="9.6" rx="2.4" fill="url(#pe)"/>
+      <rect x="8" y=".8" width="9" height="10.4" rx=".8" fill="url(#pf)"/><path d="M10.5 .8v10.4M13.5 .8v10.4" stroke="#8a8478" stroke-width=".5" opacity=".6"/>
+      <rect x="17" y="1" width="80" height="10" fill="url(#pb)"/>
+      <path d="M97 1 L114 5.2 L114 6.8 L97 11 Z" fill="url(#pw)"/><path d="M108 3.9 L118 6 L108 8.1 Z" fill="#3b3631"/></svg></div></div>` : ''
+};
+$('#work').innerHTML = (S.work || []).map(w => `<article class="wk glass ${esc(w.id)}">${typeof art[w.id] === 'function' ? art[w.id](w) : art[w.id] || ''}<h3>${esc(w.title)}</h3><p>${esc(w.text)}</p>${cta(w)}</article>`).join('');
+
+// The sketchbook: two pages open, and every ~5 s the right-hand page lifts, curls over and settles on the left.
+function sketchbook(root, images) {
+  const N = 12, ART = images.map(s => /^https?:/.test(s) ? s : '../../' + s);
+  const book = root.querySelector('.sk-book');
+  const W = 86, H = 118, w = W / N;
+  const rad = d => d * Math.PI / 180;
+  // the open pages bow up from the spine and flatten toward the outer edge (angle per strip, in degrees)
+  const C = Array.from({ length: N }, (_, k) => 12 * Math.pow(1 - (k + .5) / N, 2));
+  const GUTTER = [.13, .06, .025]; // extra shade where the paper dives into the spine
+  const src = i => ART[((i % ART.length) + ART.length) % ART.length];
+  const slot = `<div class="sk-art"><img alt="" decoding="async"></div>`;
+  ART.forEach(s => { const im = new Image(); im.src = s; im.decode?.().catch(() => {}); }); // decode every drawing up front
+  // a page = a chain of strips hinged at the spine; each strip holds a slice of the front and/or back artwork
+  function chain(cls, front, back) {
+    const box = document.createElement('div'); box.className = 'sk-turn ' + cls; book.append(box);
+    let parent = box; const strips = [], f = [], b = [];
+    for (let k = 0; k < N; k++) {
+      const s = document.createElement('div'); s.className = 'st';
+      s.innerHTML = (front ? `<i class="f"><div class="pf" style="left:${-k * w}px">${slot}</div></i>` : '') +
+        (back ? `<i class="b"><div class="pf" style="left:${-(W - (k + 1) * w)}px">${slot}</div></i>` : '');
+      parent.append(s); strips.push(s); parent = s;
+      if (front) f.push(s.querySelector('.f')); if (back) b.push(s.querySelector('.b'));
+    }
+    const place = A => { let prev = 0; A.forEach((a, k) => { strips[k].style.transform = `rotateY(${(-(a - prev)).toFixed(3)}deg)`; prev = a; }); };
+    return { box, strips, f, b, place, img: [...box.querySelectorAll('img')] };
+  }
+  const Lp = chain('sk-l', false, true), Rp = chain('sk-r', true, false), T = chain('sk-t', true, true);
+  Rp.place(C); Lp.place(C.map(c => 180 - c));
+  // shading blends smoothly across strips: each face gets the value at its two edges (averaged with its neighbours)
+  function shade(faces, vals, mirrored) {
+    const edgeAt = j => j <= 0 ? vals[0] : j >= N ? vals[N - 1] : (vals[j - 1] + vals[j]) / 2;
+    faces.forEach((el, k) => {
+      const a = edgeAt(k).toFixed(3), b = edgeAt(k + 1).toFixed(3);
+      el.style.setProperty('--s0', mirrored ? b : a); el.style.setProperty('--s1', mirrored ? a : b);
+    });
+  }
+  const LIGHT = .36; // one lighting strength for every page, so a page looks the same turning or at rest
+  const restShade = C.map((c, k) => (GUTTER[k] || 0) + LIGHT * Math.pow(Math.sin(rad(c)), 1.4));
+  shade(Rp.f, restShade, false); shade(Lp.b, restShade, true);
+  // the block of page edges follows the bowed paper: a wedge along the front, and the outer ends
+  const prof = [[0, 0]]; C.forEach(c => { const [x, z] = prof[prof.length - 1]; prof.push([x + w * Math.cos(rad(c)), z + w * Math.sin(rad(c))]); });
+  const zMax = prof[N][1] + 1;
+  const edge = document.createElement('div'); edge.className = 'sk-edge';
+  const pts = [...prof.map(([x, z]) => [W + x, z + 1]).reverse().map(([x, z]) => [2 * W - x, z]), ...prof.map(([x, z]) => [W + x, z + 1])];
+  edge.style.cssText = `width:${2 * W}px;height:${zMax}px;top:${H}px;clip-path:polygon(0 0,${pts.map(([x, z]) => `${x.toFixed(1)}px ${z.toFixed(1)}px`).join(',')},${2 * W}px 0)`;
+  book.append(edge);
+  ['l', 'r'].forEach(s => { const e = document.createElement('div'); e.className = 'sk-end ' + s; e.style.cssText = `height:${H}px;width:${zMax}px;left:${s === 'l' ? W - prof[N][0] : W + prof[N][0]}px`; book.append(e); });
+  let at = 0; // index of the artwork on the left page
+  const set = (list, s) => list.forEach(im => { if (im.getAttribute('src') !== s) im.src = s; });
+  const fill = () => { set(Lp.img, src(at)); set(Rp.img, src(at + 3)); set(T.f.map(e => e.querySelector('img')), src(at + 1)); set(T.b.map(e => e.querySelector('img')), src(at + 2)); }; // only swaps image sources
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function pose(p) { // p: 0 = page resting on the right, 1 = resting on the left
+    const e = ease(p), bend = 58 * Math.sin(2 * Math.PI * p); // edge leads while lifting, trails while settling
+    let prev = 0, prevCurl = 0; const sf = [], sb = [];
+    for (let k = 0; k < N; k++) {
+      const rest = C[k] + (180 - 2 * C[k]) * e; // from the right page's bow to the left page's bow
+      const A = Math.min(180 - C[k] * .5, Math.max(C[k] * .5, rest + bend * Math.pow((k + 1) / N, 1.6)));
+      const inc = A - prev; prev = A;
+      T.strips[k].style.transform = `rotateY(${(-inc).toFixed(3)}deg)`;
+      const lit = Math.pow(Math.sin(rad(A)), 1.4), g = GUTTER[k] || 0;
+      sf.push(g * (1 - e) + LIGHT * lit); sb.push(g * e + LIGHT * lit);
+      // sheen only from the curl itself (not the resting bow), so it is zero at rest and fades in and out
+      const curl = A - rest, h = Math.min(.45, Math.abs(curl - prevCurl) / 14).toFixed(3); prevCurl = curl;
+      T.f[k].style.setProperty('--h', h); T.b[k].style.setProperty('--h', h);
+    }
+    shade(T.f, sf, false); shade(T.b, sb, true);
+    // the lifted page's shadow on the pages below: strongest mid-turn, sliding smoothly from right to left
+    const lift = Math.sin(Math.PI * p);
+    Rp.box.style.setProperty('--cast', (.2 * lift * (1 - .6 * e)).toFixed(3));
+    Lp.box.style.setProperty('--cast', (.2 * lift * (.35 + .65 * e)).toFixed(3));
+  }
+  fill(); pose(0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const PAUSE = 5000, TURN = 1800;
+  let clock = -2500, last = 0, seen = true, turned = false; // first turn a little sooner
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(root);
+  const tick = now => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    if (seen && !document.hidden) {
+      clock += dt;
+      if (clock > PAUSE) {
+        const p = Math.min(1, (clock - PAUSE) / TURN); pose(p);
+        if (p >= 1) { at += 2; fill(); pose(0); clock = 0; } // the page now lies on the left: reset invisibly
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const skb = document.querySelector('.skb');
+if (skb) sketchbook(skb, (S.work.find(w => w.id === 'art') || {}).images || []);
+
+// fit the screenshot into the laptop screen in perspective (corners measured from the laptop image, as fractions)
+const SCREEN = [[0.31024, 0.04071], [0.81339, 0.24071], [0.69764, 0.60973], [0.20866, 0.40708]];
+function fitScreen(box) {
+  const scr = box.querySelector('.mac-scr'), w = box.clientWidth, h = box.clientHeight;
+  if (!scr || !w) return;
+  // grow the quad ~1% so the picture tucks under the bezel
+  const cx = SCREEN.reduce((s, p) => s + p[0], 0) / 4, cy = SCREEN.reduce((s, p) => s + p[1], 0) / 4;
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = SCREEN.map(([x, y]) => [(cx + (x - cx) * 1.01) * w, (cy + (y - cy) * 1.01) * h]);
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / den, hh = (dx1 * dy3 - dx3 * dy1) / den;
+  const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
+  const W = 1512, H = 982;
+  scr.style.transform = `matrix3d(${a / W},${d / W},0,${g / W},${b / H},${e / H},0,${hh / H},0,0,1,0,${x0},${y0},0,1)`;
+}
+const macs = document.querySelectorAll('.mac');
+const ro = new ResizeObserver(es => es.forEach(en => fitScreen(en.target)));
+macs.forEach(m => { fitScreen(m); ro.observe(m); });
+// the featured product already has its own section above, and "coming soon" items wait until they have a url
+const live = S.links.filter(l => l.url && l.action !== 'get');
+$('#links').innerHTML = live.map(l => link(l, `<b>${esc(l.label)}</b><small>${esc(l.note)}</small>`, 'glass')).join('');
+$('#more').hidden = !live.length;
+</script>
+</body>
+</html>

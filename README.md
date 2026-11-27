@@ -1,6 +1,6 @@
 # Twenty-six ways in
 
-26 link-in-bio sites for Sairah González, plus a gallery to compare them.
+27 link-in-bio sites for Sairah González, plus a gallery to compare them.
 
 ## Run it
 
@@ -14,9 +14,9 @@ Then open http://localhost:4173. No install needed (Node 18+).
 
 | What | Where |
 |---|---|
-| All the words, links and settings | `shared/content.js` (edit this one file; all 26 sites update) |
+| All the words, links and settings | `shared/content.js` (edit this one file; all 27 sites update) |
 | Shared behaviour: forms, product preview, dialogs | `shared/kit.js`, `shared/kit.css` |
-| The 26 sites | `sites/01-viewfinder/` … `sites/26-notes/` (each is one `index.html`) |
+| The 27 sites | `sites/01-viewfinder/` … `sites/27-ivory/` (each is one `index.html`) |
 | Gallery / switcher | `index.html` |
 | Privacy policy (draft) | `privacy.html` |
 | Email sending | `api/` (works locally through `server.js`, and as Vercel functions) |
