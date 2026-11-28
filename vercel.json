@@ -4,7 +4,14 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/", "destination": "/sites/27-ivory/index.html" },
+    { "source": "/websites.html", "destination": "/sites/27-ivory/websites.html" }
+  ],
   "redirects": [
-    { "source": "/", "destination": "/sites/27-ivory/", "permanent": false }
+    { "source": "/sites/27-ivory", "destination": "/", "permanent": false },
+    { "source": "/sites/27-ivory/", "destination": "/", "permanent": false },
+    { "source": "/sites/27-ivory/index.html", "destination": "/", "permanent": false },
+    { "source": "/sites/27-ivory/websites.html", "destination": "/websites.html", "permanent": false }
   ]
 }
