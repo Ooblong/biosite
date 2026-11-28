@@ -1,0 +1,23 @@
+# Files kept OFF the live website (they stay in the project and on GitHub).
+# Only the Ivory bio site (sites/27-ivory), shared/, api/ and privacy.html are published.
+
+# the design gallery and the other 26 designs (private: only for choosing a design)
+/index.html
+/sites/0*
+/sites/1*
+/sites/20-*
+/sites/21-*
+/sites/22-*
+/sites/23-*
+/sites/24-*
+/sites/25-*
+/sites/26-*
+/thumbs
+/preview
+/concepts
+
+# working files
+/tools
+/dev
+/ITERATION-LOG.md
+/README.md
