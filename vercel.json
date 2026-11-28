@@ -6,12 +6,18 @@
   "outputDirectory": ".",
   "rewrites": [
     { "source": "/", "destination": "/sites/27-ivory/index.html" },
-    { "source": "/websites.html", "destination": "/sites/27-ivory/websites.html" }
+    { "source": "/websites.html", "destination": "/sites/27-ivory/websites.html" },
+    { "source": "/portfolio/", "destination": "/sites/27-ivory/portfolio/index.html" },
+    { "source": "/portfolio/:file", "destination": "/sites/27-ivory/portfolio/:file" }
   ],
   "redirects": [
     { "source": "/sites/27-ivory", "destination": "/", "permanent": false },
     { "source": "/sites/27-ivory/", "destination": "/", "permanent": false },
     { "source": "/sites/27-ivory/index.html", "destination": "/", "permanent": false },
-    { "source": "/sites/27-ivory/websites.html", "destination": "/websites.html", "permanent": false }
+    { "source": "/sites/27-ivory/websites.html", "destination": "/websites.html", "permanent": false },
+    { "source": "/portfolio", "destination": "/portfolio/", "permanent": false },
+    { "source": "/sites/27-ivory/portfolio", "destination": "/portfolio/", "permanent": false },
+    { "source": "/sites/27-ivory/portfolio/", "destination": "/portfolio/", "permanent": false },
+    { "source": "/sites/27-ivory/portfolio/index.html", "destination": "/portfolio/", "permanent": false }
   ]
 }

@@ -47,6 +47,7 @@ window.SITE = {
   // "My Creative Work" cards (shown on site 27). Add each url when ready: portfolio or Instagram.
   work: [
     { id: "web",    title: "Websites I've built",          text: "Custom websites for Airbnbs, hotels, cafés and hospitality brands.", cta: "Explore my work", url: "websites.html" },  // opens the Websites page on site 27
+    { id: "brand",  title: "Branding & Marketing",         text: "Brand identities, visual design and marketing projects created through Oplex Digital.", cta: "Explore Oplex Digital", url: "portfolio/" },  // opens the portfolio page on site 27 (sites/27-ivory/portfolio/); floating brand boards: shared/work/branding.webp
     { id: "veya",   title: "Travel & Hospitality Content", text: "Photography and videography for brands, destinations and experiences.", cta: "Explore Veya", url: "https://sairahgonzalez.oplex.ai/",
       // The three Polaroids (left, middle on top, right): Sairah's own photos from sairahgonzalez.oplex.ai.
       // Swap any of them by replacing the file or changing its path.

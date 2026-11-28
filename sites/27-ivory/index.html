@@ -98,6 +98,7 @@ a{color:inherit}
 .cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 18px;font:700 14px Manrope,sans-serif;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.6);border:1px solid var(--rim);border-radius:var(--btn-r);cursor:pointer;transition:transform .15s ease,background .2s}
 .cta:after{content:"→";transition:transform .2s ease}
 .cta:hover:after{transform:translateX(3px)}
+.wk .cta:after{content:none} /* no arrow on the My Creative Work buttons */
 .cta:active{transform:scale(.97)}
 /* web: a floating MacBook, top right. Layers: floor shadow, screenshot (in perspective), laptop body.
    The screen scrolls a full-page website screenshot (shared/work/site-epsom-full.jpg); swap that file to change it. */
@@ -116,7 +117,7 @@ a{color:inherit}
 @keyframes mac-fl{50%{transform:translateY(-5px)}}
 @keyframes mac-sh{50%{transform:scale(.96);opacity:.78}}
 /* veya: three floating Polaroids breaking out of the top-right corner, like the laptop on Web Design */
-.wk.veya{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t pol" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:52px}
+.wk.veya{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t pol" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:34px}
 .wk.veya h3{grid-area:t;align-self:end;padding-bottom:4px}
 .wk.veya p{grid-area:d;margin-top:2px}
 .wk.veya .cta{grid-area:c;justify-content:center;width:100%}
@@ -136,7 +137,7 @@ a{color:inherit}
 @media(max-width:359px){.wk.veya{grid-template-columns:minmax(0,1fr) 170px}.pols{scale:.88;transform-origin:100% 0;translate:-2px -46px}}
 /* art: an open sketchbook floating out of the top-right corner, with a pencil; pages turn on their own.
    Pages are built from thin strips that each bend a little more than the last, so a turning page curls. */
-.wk.art{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t sk" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:52px}
+.wk.art{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t sk" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:34px}
 .wk.art h3{grid-area:t;align-self:end;padding-bottom:4px}
 .wk.art p{grid-area:d;margin-top:2px}
 .wk.art .cta{grid-area:c;justify-content:center;width:100%}
@@ -174,6 +175,19 @@ a{color:inherit}
 @keyframes sk-pen{50%{transform:translateY(-5px) rotate(-13.5deg)}}
 @keyframes sk-pensh{50%{opacity:.6;transform:translateY(5px) scaleX(.92)}}
 @media(max-width:359px){.wk.art{grid-template-columns:minmax(0,1fr) 170px}.skb{scale:.86;transform-origin:100% 0;translate:0 -50px}}
+/* brand: a floating set of brand-identity boards breaking out of the top-right corner, like the laptop, Polaroids and sketchbook */
+.wk.brand{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t br" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:34px}
+.wk.brand h3{grid-area:t;align-self:end;padding-bottom:4px}
+.wk.brand p{grid-area:d;margin-top:2px}
+.wk.brand .cta{grid-area:c;justify-content:center;width:100%}
+.brd{grid-area:br;position:relative;height:160px;margin:0 -12px -40px 0}
+.brd-in{position:absolute;right:-4px;top:-42px;width:148px;aspect-ratio:480/504}
+.brd-sh{position:absolute;left:14%;right:6%;bottom:2%;height:16%;border-radius:50%;background:rgba(70,52,30,.30);filter:blur(12px);animation:brd-sh 6s ease-in-out infinite}
+.brd-fl{position:absolute;inset:0;animation:brd-fl 6s ease-in-out infinite}
+.brd-fl img{display:block;width:100%;height:100%}
+@keyframes brd-fl{50%{transform:translateY(-5px)}}
+@keyframes brd-sh{50%{opacity:.72;transform:scaleX(.94)}}
+@media(max-width:359px){.wk.brand{grid-template-columns:minmax(0,1fr) 170px}.brd-in{width:136px}}
 /* "Get it free" pop-up: email field on top, full-width "Email me the app" button below */
 .k-get .k-row,.news .k-row{flex-direction:column} /* same stacked layout for the Get updates sign-up */
 .k-get .k-in,.k-get .k-btn,.news .k-in,.news .k-btn{flex:none;width:100%}
@@ -191,7 +205,7 @@ footer{margin-top:22px;text-align:center;font-size:13px;color:var(--muted)}
 footer p{margin:4px 0 0}
 
 @media(min-width:760px){.hero{height:min(56vh,480px)}}
-@media(prefers-reduced-motion:reduce){.hero.in img,.rise,.mac-sh,.mac-fl,.pol,.sk-fl,.sk-sh,.sk-pen,.sk-pen:after{animation:none}.wk.veya:hover .pols{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero.in img,.rise,.mac-sh,.mac-fl,.pol,.sk-fl,.sk-sh,.sk-pen,.sk-pen:after,.brd-fl,.brd-sh{animation:none}.wk.veya:hover .pols{transform:none}}
 </style>
 </head>
 <body>
@@ -326,6 +340,8 @@ const cta = w => w.url
   : `<button type="button" class="cta" data-unset="${esc(w.title)} link">${esc(w.cta)}</button>`;
 const art = {
   web: `<div class="mac" aria-hidden="true"><img class="mac-sh" src="../../shared/work/macbook-shadow.webp" alt="" decoding="async"><div class="mac-fl"><div class="mac-scr"><img class="mac-page" src="../../shared/work/site-epsom-full.jpg" alt="" decoding="async"></div><img src="../../shared/work/macbook.webp" alt="" decoding="async"></div></div>`,
+  // Branding: a floating set of brand-identity boards (shared/work/branding.webp)
+  brand: `<div class="brd" aria-hidden="true"><div class="brd-in"><div class="brd-sh"></div><div class="brd-fl"><img src="../../shared/work/branding.webp" alt="" loading="lazy" decoding="async"></div></div></div>`,
   // Veya: three floating Polaroids. Each photo is set in shared/content.js (work → veya → images)
   veya: w => (w.images || []).length
     ? `<div class="pols" aria-hidden="true">${w.images.slice(0, 3).map((src, i) => `<figure class="pol p${i + 1}"><img src="${/^https?:/.test(src) ? esc(src) : '../../' + esc(src)}" alt="" loading="lazy" decoding="async"></figure>`).join('')}</div>` : '',
