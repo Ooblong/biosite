@@ -47,6 +47,7 @@ a{color:inherit}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
 .pills .k-soc{width:44px;height:44px;border-radius:50%}
 .pills .k-soc svg{width:18px;height:18px}
+@media(max-width:359px){.pills{gap:6px}.pills .k-soc{width:42px;height:42px;min-width:42px;min-height:42px}} /* six buttons still fit on one row */
 
 .lab{margin:34px 0 10px;text-align:center;font-size:14px;font-weight:600;color:var(--muted)}
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}

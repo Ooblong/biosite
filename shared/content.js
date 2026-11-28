@@ -18,7 +18,8 @@ window.SITE = {
     { id: "tiktok",    label: "TikTok",    url: "https://www.tiktok.com/@saisaigonzalez" },
     { id: "youtube",   label: "YouTube",   url: "https://www.youtube.com/@saisai.creates" },
     { id: "facebook",  label: "Facebook",  url: "https://www.facebook.com/share/1DUgxLUCnJ/" },
-    { id: "pinterest", label: "Pinterest", url: "https://www.pinterest.com/saisaigonzalezz/" }
+    { id: "pinterest", label: "Pinterest", url: "https://www.pinterest.com/saisaigonzalezz/" },
+    { id: "email",     label: "Email",     url: "mailto:sairahgonzalezz@gmail.com" }
   ],
 
   product: {
@@ -95,7 +96,7 @@ window.SITE = {
   },
 
   footer: {
-    email: "sairah.gonzalezz@gmail.com",
+    email: "sairahgonzalezz@gmail.com",
     credit: "© 2026 Sairah González"
   }
 };

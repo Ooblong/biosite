@@ -18,7 +18,8 @@
     tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 3c.4 3 2.4 5 5.5 5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
     youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
     facebook: '<path d="M13.5 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21z" fill="currentColor"/>',
-    pinterest: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.6 8.2c2.9-.9 5.4.5 5 3.1-.3 2.1-2.4 3.2-4.6 2.4M11.6 8.2 9.4 19.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    email: '<rect x="3" y="5.5" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7.5 8 5.5 8-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    pinterest: '<path transform="translate(2.6 2.6) scale(.783)" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" fill="currentColor"/>' // Pinterest logo mark (Simple Icons, CC0), scaled to sit like the other icons
   };
   const icon = (id, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || ''}</svg>`;
 
@@ -68,7 +69,7 @@
     el.innerHTML = S.socials.map(s => {
       const inner = `${icon(s.id)}<span class="${labelled ? '' : 'k-vh'}">${esc(s.label)}</span>`;
       return s.url
-        ? `<a class="k-soc" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>`
+        ? `<a class="k-soc" href="${esc(s.url)}"${/^mailto:/.test(s.url) ? '' : ' target="_blank" rel="noopener"'}>${inner}</a>` // email opens the mail app, not a new tab
         : `<button type="button" class="k-soc" data-unset="${esc(s.label)} link">${inner}</button>`;
     }).join('');
   }
