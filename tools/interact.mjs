@@ -21,7 +21,7 @@ const stub = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' }); res.end('{"id":"test"}');
   });
 }).listen(4199);
-const app = spawn(process.execPath, ['server.js'], { cwd: root, env: { ...process.env, PORT: '4175', RESEND_API_KEY: 're_test', EMAIL_FROM: 'Test <t@example.com>', PRODUCT_DOWNLOAD_URL: 'https://example.com/my-photo-gallery.zip', RESEND_API_BASE: 'http://localhost:4199', RATE_LIMIT_MAX: '9999' } });
+const app = spawn(process.execPath, ['dev/server.js'], { cwd: root, env: { ...process.env, PORT: '4175', RESEND_API_KEY: 're_test', EMAIL_FROM: 'Test <t@example.com>', PRODUCT_DOWNLOAD_URL: 'https://example.com/my-photo-gallery.zip', RESEND_API_BASE: 'http://localhost:4199', RATE_LIMIT_MAX: '9999' } });
 await new Promise(r => app.stdout.once('data', r));
 
 const B = 'http://localhost:4175', U = 'http://localhost:4174';

@@ -5,7 +5,7 @@
 ## Run it
 
 ```
-node server.js
+node dev/server.js
 ```
 
 Then open http://localhost:4173. No install needed (Node 18+).
@@ -19,7 +19,7 @@ Then open http://localhost:4173. No install needed (Node 18+).
 | The 27 sites | `sites/01-viewfinder/` … `sites/27-ivory/` (each is one `index.html`) |
 | Gallery / switcher | `index.html` |
 | Privacy policy (draft) | `privacy.html` |
-| Email sending | `api/` (works locally through `server.js`, and as Vercel functions) |
+| Email sending | `api/` (works locally through `dev/server.js`, and as Vercel functions) |
 
 ## Still to fill in
 
