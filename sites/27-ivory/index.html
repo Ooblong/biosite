@@ -101,18 +101,19 @@ a{color:inherit}
 .cta:hover:after{transform:translateX(3px)}
 .cta:active{transform:scale(.97)}
 /* web: a floating MacBook, top right. Layers: floor shadow, screenshot (in perspective), laptop body.
-   Swap the screen by replacing shared/work/web-screen.jpg (any 1512 × 982 screenshot). */
-.wk.web{display:grid;grid-template-columns:minmax(0,1fr) 62%;grid-template-areas:"t mac" "d d" "c c";column-gap:4px;padding-top:18px}
-.wk.web h3{grid-area:t;align-self:end;padding-bottom:4px} /* heading sits low, beside the laptop base */
+   The screen scrolls a full-page website screenshot (shared/work/site-epsom-full.jpg); swap that file to change it. */
+.wk.web{display:grid;grid-template-columns:minmax(0,1fr) 71%;grid-template-areas:"t mac" "d d" "c c";column-gap:4px;padding-top:18px}
+.wk.web h3{grid-area:t;align-self:end;margin-bottom:14px} /* heading sits beside the laptop, not below it */
 .wk.web p{grid-area:d;margin-top:2px}
 .wk.web .cta{grid-area:c;justify-content:center;width:100%}
 .wk.web{overflow:visible;margin-top:52px} /* lets the laptop break out of the card's top-right corner */
-.mac{grid-area:mac;position:relative;aspect-ratio:1270/1130;margin:-10px -12px -70px 0;translate:50px -62px}
-@media(max-width:359px){.mac{translate:36px -58px}} /* small phones: keep the lid corner on screen */
+.mac{grid-area:mac;position:relative;aspect-ratio:1270/1130;margin:-10px -12px -74px 0;translate:52px -62px}
+@media(max-width:359px){.mac{translate:42px -62px}} /* small phones: keep the lid corner on screen */
 .mac>*,.mac-fl>*{position:absolute;inset:0;width:100%;height:100%}
 .mac-sh{-webkit-mask:linear-gradient(90deg,#000 62%,transparent 90%);mask:linear-gradient(90deg,#000 62%,transparent 90%);transform-origin:68% 84%;animation:mac-sh 5.5s ease-in-out infinite}
 .mac-fl{animation:mac-fl 5.5s ease-in-out infinite}
-.mac-scr{width:1512px!important;height:982px!important;transform-origin:0 0;object-fit:cover;object-position:top;border-radius:44px} /* rounded like the screen, so no square corner pokes past the lid */
+.mac-scr{width:1512px!important;height:982px!important;transform-origin:0 0;overflow:hidden;border-radius:44px;background:#f6f3ec} /* the screen: rounded like the real one, so no square corner pokes past the lid */
+.mac-page{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform} /* a full-page website screenshot that scrolls inside the screen */
 @keyframes mac-fl{50%{transform:translateY(-5px)}}
 @keyframes mac-sh{50%{transform:scale(.96);opacity:.78}}
 /* veya: three floating Polaroids breaking out of the top-right corner, like the laptop on Web Design */
@@ -149,10 +150,11 @@ a{color:inherit}
 .sk-edge{position:absolute;left:0;transform-origin:50% 0;transform:rotateX(90deg);background:repeating-linear-gradient(#fbf7ee 0 .7px,#d9ccb6 .7px 1.25px)}
 .sk-end{position:absolute;top:0;transform-origin:0 0;transform:rotateY(-90deg);background:repeating-linear-gradient(90deg,#f7f1e4 0 .7px,#d3c5ad .7px 1.25px)}
 /* paper: warm ivory, a fine grain, and the bow toward the spine */
-.st>i{background-color:#fbf7ef;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* a drawing on a page: tipped in with a margin, multiplied onto the paper */
 .sk-art{position:absolute;inset:7px 7px 9px}
-.sk-art img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:sepia(.18) contrast(.96) brightness(1.02)}
+.sk-art img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:saturate(1.22) brightness(1.07) contrast(1.03)} /* true colours, lifted slightly so they read as vivid on the light page as they do on the original paper */
+.sk-art img[src$="art-3.jpg"]{filter:contrast(.82) brightness(1.1)} /* the hair study: softer graphite tones */
 /* the turning page: a chain of strips, each rotating a little from the previous one */
 .sk-turn{position:absolute;left:var(--W);top:0;transform-style:preserve-3d}
 .sk-t{transform:translateZ(.6px)} /* the turning page rests just above the right-hand page */
@@ -160,7 +162,7 @@ a{color:inherit}
 .st .st{left:100%}
 .st>i{position:absolute;inset:0 -.6px 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .st>i.b{transform:rotateY(180deg)}
-.st>i>.pf{position:absolute;top:0;width:var(--W);height:var(--H)}
+.st>i>.pf{position:absolute;top:0;width:var(--W);height:var(--H);background:#f5ede0 var(--grain);box-shadow:inset 0 0 0 4.5px #fffdf9} /* soft beige page with a white border all round */
 .st>i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(58 44 26 / calc(var(--s0,0) + var(--cast,0))),rgb(58 44 26 / calc(var(--s1,0) + var(--cast,0))))}
 .st>i:before{content:"";position:absolute;inset:0;background:#fff;opacity:var(--h,0);z-index:1;mix-blend-mode:soft-light}
 /* soft cast shadows on the card */
@@ -180,7 +182,7 @@ a{color:inherit}
 .k-get h2+p{display:none} /* no "I'll email you the app." line: the button says it */
 .k-get h2{margin-bottom:16px}
 .news .k-chk{display:none} /* no extra "future products and offers" opt-in on the Get updates card */
-.news{margin-top:28px}
+.news{margin-top:52px} /* same gap as between the My Creative Work cards */
 .news h2{margin:0 0 6px;font:400 32px/1 "Instrument Serif",serif}
 .news p{margin:0 0 14px;color:var(--muted)}
 
@@ -305,10 +307,10 @@ if (still) {
 }
 // My Creative Work: the button links out once a url is added in shared/content.js, until then it says so
 const cta = w => w.url
-  ? `<a class="cta" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.cta)}</a>`
+  ? (/^https?:/.test(w.url) ? `<a class="cta" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.cta)}</a>` : `<a class="cta" href="${esc(w.url)}">${esc(w.cta)}</a>`) // pages on this site open in the same tab
   : `<button type="button" class="cta" data-unset="${esc(w.title)} link">${esc(w.cta)}</button>`;
 const art = {
-  web: `<div class="mac" aria-hidden="true"><img class="mac-sh" src="../../shared/work/macbook-shadow.webp" alt="" decoding="async"><div class="mac-fl"><img class="mac-scr" src="../../shared/work/web-screen.jpg" alt="" decoding="async"><img src="../../shared/work/macbook.webp" alt="" decoding="async"></div></div>`,
+  web: `<div class="mac" aria-hidden="true"><img class="mac-sh" src="../../shared/work/macbook-shadow.webp" alt="" decoding="async"><div class="mac-fl"><div class="mac-scr"><img class="mac-page" src="../../shared/work/site-epsom-full.jpg" alt="" decoding="async"></div><img src="../../shared/work/macbook.webp" alt="" decoding="async"></div></div>`,
   // Veya: three floating Polaroids. Each photo is set in shared/content.js (work → veya → images)
   veya: w => (w.images || []).length
     ? `<div class="pols" aria-hidden="true">${w.images.slice(0, 3).map((src, i) => `<figure class="pol p${i + 1}"><img src="${/^https?:/.test(src) ? esc(src) : '../../' + esc(src)}" alt="" loading="lazy" decoding="async"></figure>`).join('')}</div>` : '',
@@ -337,7 +339,7 @@ function sketchbook(root, images) {
   const C = Array.from({ length: N }, (_, k) => 12 * Math.pow(1 - (k + .5) / N, 2));
   const GUTTER = [.13, .06, .025]; // extra shade where the paper dives into the spine
   const src = i => ART[((i % ART.length) + ART.length) % ART.length];
-  const slot = `<div class="sk-art"><img alt="" decoding="async"></div>`;
+  const slot = `<div class="sk-art"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"></div>`;
   ART.forEach(s => { const im = new Image(); im.src = s; im.decode?.().catch(() => {}); }); // decode every drawing up front
   // a page = a chain of strips hinged at the spine; each strip holds a slice of the front and/or back artwork
   function chain(cls, front, back) {
@@ -435,6 +437,29 @@ function fitScreen(box) {
 }
 const macs = document.querySelectorAll('.mac');
 const ro = new ResizeObserver(es => es.forEach(en => fitScreen(en.target)));
+
+// the laptop screen scrolls slowly through the website, pauses at the bottom, glides back up and repeats
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".mac-scr").forEach(scr => {
+  const page = scr.querySelector(".mac-page"); if (!page) return;
+  const SPEED = 380, PAUSE = 1600, BACK = 1800; // screen px per second (the screen is 1512 px wide before it is shrunk)
+  let y = 0, phase = "top", t = 0, last = 0, seen = true;
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(scr.closest(".mac"));
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const tick = now => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    const max = Math.max(0, page.offsetHeight - 982);
+    if (seen && !document.hidden && max) {
+      t += dt;
+      if (phase === "top" && t > PAUSE) { phase = "down"; t = 0; }
+      else if (phase === "down") { y = Math.min(max, y + SPEED * dt / 1000); if (y >= max) { phase = "bottom"; t = 0; } }
+      else if (phase === "bottom" && t > PAUSE) { phase = "up"; t = 0; }
+      else if (phase === "up") { const k = Math.min(1, t / BACK); y = max * (1 - ease(k)); if (k >= 1) { phase = "top"; t = 0; y = 0; } }
+      page.style.transform = `translate3d(0,${(-y).toFixed(1)}px,0)`;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
 macs.forEach(m => { fitScreen(m); ro.observe(m); });
 // the featured product already has its own section above, and "coming soon" items wait until they have a url
 const live = S.links.filter(l => l.url && l.action !== 'get');

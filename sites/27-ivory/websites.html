@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Websites I've built · Sairah González</title>
+<meta name="description" content="Websites designed and built by Sairah González.">
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="../../shared/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* same palette and type as the Ivory bio site */
+:root{--ivory:#f4efe5;--cream:#ebe3d4;--ink:#2c271f;--muted:#776e60;--glass:rgba(255,252,246,.42);--rim:rgba(255,255,255,.7);--btn-r:10px}
+*{box-sizing:border-box}
+html{background:#efe8db linear-gradient(180deg,#f6f2ea 0%,#efe8db 45%,#e4d9c6 100%) fixed}
+::-webkit-scrollbar{width:10px;height:10px;background:transparent}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-thumb{background:rgba(44,39,31,.22);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:rgba(44,39,31,.24) transparent}}
+body{margin:0;min-height:100dvh;color:var(--ink);font:500 15px/1.45 Manrope,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:460px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;text-decoration:none;color:var(--muted)}
+.back:before{content:"←"}
+.back:hover{color:var(--ink)}
+h1{margin:14px 0 6px;font:400 clamp(44px,13vw,58px)/.95 "Instrument Serif",serif;letter-spacing:-.01em}
+.lede{margin:0 0 10px;max-width:34ch;color:var(--muted)}
+/* who the websites are for, as glass bubbles */
+.tags{display:flex;justify-content:space-between;gap:6px;margin:0 0 24px;padding:0;list-style:none} /* first and last bubble line up with the card edges, equal gaps between */
+.tags li{padding:8px 13px;border-radius:999px;font-weight:600;font-size:13px;color:var(--ink);white-space:nowrap}
+@media(max-width:359px){.tags li{padding:7px 9px;font-size:12px}}
+.glass{background:var(--glass);border:1px solid var(--rim);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(90,70,40,.07)}
+.site{margin-top:14px;padding:14px;border-radius:28px}
+/* the website, in a slim browser window */
+.win{border-radius:16px;overflow:hidden;background:#fbf8f2;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 14px 30px -12px rgba(70,52,30,.3),0 2px 6px rgba(70,52,30,.08)}
+.bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-bottom:1px solid #ece4d6}
+.bar i{width:7px;height:7px;border-radius:50%;background:#e2d8c6}
+.bar span{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted)}
+.view{position:relative;aspect-ratio:16/11;overflow:hidden;background:#f1ebe0}
+.view img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;will-change:transform}
+/* screen recordings are cropped to the website area beforehand (960 x 484) */
+.view.vid{aspect-ratio:960/484;overflow:hidden}
+.view video{display:block;width:100%;height:100%;object-fit:cover;background:#f1ebe0}
+.view.vid:after{display:none}
+.view:after{content:"";position:absolute;inset:auto 0 0;height:26px;background:linear-gradient(transparent,rgba(241,235,224,.5));pointer-events:none}
+.meta{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 4px 2px}
+.meta h2{margin:0;font:400 26px/1.05 "Instrument Serif",serif}
+.meta small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.visit{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:700 14px Manrope,sans-serif;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.6);border:1px solid var(--rim);border-radius:var(--btn-r)}
+.visit:after{content:"↗"}
+.sub{margin:44px 0 4px;font:400 34px/1 "Instrument Serif",serif}
+#other[hidden]{display:none}
+footer{margin-top:32px;text-align:center;font-size:13px;color:var(--muted)}
+footer a{font-weight:600;color:var(--ink);text-decoration:none}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}.view{overflow-y:auto}.view img{position:static}.view.vid{overflow:hidden}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="./">Sairah González</a>
+  <h1 class="rise">Websites I've built</h1>
+  <p class="lede rise" style="--d:80ms">Custom websites for</p>
+  <ul class="tags rise" style="--d:120ms" aria-label="Who these websites are for">
+    <li class="glass">Airbnbs</li><li class="glass">Hotels</li><li class="glass">Cafés</li><li class="glass">Hospitality</li>
+  </ul>
+  <div id="sites"></div>
+  <section id="other" hidden>
+    <h2 class="sub">Other websites I've built</h2>
+    <div id="others"></div>
+  </section>
+  <footer><a href="./">← Back</a></footer>
+</main>
+<script src="../../shared/content.js"></script>
+<script>
+const S = window.SITE, esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return ''; } };
+const card = (w, i) => `
+  <article class="site glass rise" style="--d:${160 + i * 80}ms">
+    <div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(host(w.url) || w.name)}</span></div>
+      ${w.video
+        ? `<div class="view vid"><video src="../../${esc(w.video)}#t=${+w.start || 0}" data-start="${+w.start || 0}" muted playsinline preload="metadata" aria-label="Screen recording of the ${esc(w.name)} website"></video></div>`
+        : `<div class="view"><img src="../../${esc(w.shot)}" alt="Full-page screenshot of the ${esc(w.name)} website" decoding="async"></div>`}</div>
+    <div class="meta"><div><h2>${esc(w.name)}</h2><small>${esc(w.kind)}${w.note ? ' · ' + esc(w.note) : ''}</small></div>
+      ${w.url ? `<a class="visit" href="${esc(w.url)}" target="_blank" rel="noopener">Visit</a>` : ''}</div>
+  </article>`;
+// hospitality sites first; anything marked group: "other" goes under "Other websites I've built"
+const all = S.websites || [], main = all.filter(w => w.group !== 'other'), rest = all.filter(w => w.group === 'other');
+document.getElementById('sites').innerHTML = main.map(card).join('');
+document.getElementById('others').innerHTML = rest.map(card).join('');
+document.getElementById('other').hidden = !rest.length;
+
+// screen recordings play silently on a loop, only while on screen; with reduced motion they wait for a tap on play
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.view video').forEach(v => {
+  // start partway in if set, and loop back to that point rather than to 0:00
+  const start = +v.dataset.start || 0;
+  v.addEventListener('loadedmetadata', () => { if (v.currentTime < start) v.currentTime = start; }, { once: true });
+  v.addEventListener('ended', () => { v.currentTime = start; if (!still) v.play().catch(() => {}); });
+  if (still) { v.controls = true; return; }
+  new IntersectionObserver(es => { es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(v);
+});
+// each screenshot glides slowly from the top of the website to the bottom, pauses, eases back up, and repeats
+if (!still) document.querySelectorAll('.view:not(.vid)').forEach(view => {
+  const img = view.querySelector('img');
+  const SPEED = 70, PAUSE = 1600, BACK = 1800; // px per second down; ms paused at each end; ms to glide back up
+  let y = 0, phase = 'top', t = 0, last = 0, seen = true;
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(view);
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const tick = now => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    const max = Math.max(0, img.offsetHeight - view.clientHeight);
+    if (seen && !document.hidden && max) {
+      t += dt;
+      if (phase === 'top' && t > PAUSE) { phase = 'down'; t = 0; }
+      else if (phase === 'down') { y = Math.min(max, y + SPEED * dt / 1000); if (y >= max) { phase = 'bottom'; t = 0; } }
+      else if (phase === 'bottom' && t > PAUSE) { phase = 'up'; t = 0; }
+      else if (phase === 'up') { const k = Math.min(1, t / BACK); y = max * (1 - ease(k)); if (k >= 1) { phase = 'top'; t = 0; y = 0; } }
+      img.style.transform = `translate3d(0,${(-y).toFixed(2)}px,0)`;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
+</script>
+</body>
+</html>

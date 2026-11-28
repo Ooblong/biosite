@@ -44,24 +44,37 @@ window.SITE = {
 
   // "My Creative Work" cards (shown on site 27). Add each url when ready: portfolio or Instagram.
   work: [
-    { id: "web",    title: "Web Design",                   text: "Custom websites for Airbnbs, hotels, cafés and hospitality brands.", cta: "Explore my work", url: "" },  // TO ADD
-    { id: "veya",   title: "Travel & Hospitality Content", text: "Photography and videography for brands, destinations and experiences.", cta: "Explore Veya", url: "",  // TO ADD
-      // The three Polaroids. TEMPORARY placeholders (free Unsplash photos): replace each with your own,
-      // e.g. "shared/work/veya-1.jpg" after putting the file in shared/work/.
+    { id: "web",    title: "Websites I've built",          text: "Custom websites for Airbnbs, hotels, cafés and hospitality brands.", cta: "Explore my work", url: "websites.html" },  // opens the Websites page on site 27
+    { id: "veya",   title: "Travel & Hospitality Content", text: "Photography and videography for brands, destinations and experiences.", cta: "Explore Veya", url: "https://sairahgonzalez.oplex.ai/",
+      // The three Polaroids (left, middle on top, right): Sairah's own photos from sairahgonzalez.oplex.ai.
+      // Swap any of them by replacing the file or changing its path.
       images: [
-        "https://images.unsplash.com/photo-1661264083807-5e6a54fb12da?w=360&q=70&auto=format&fit=crop",  // TO REPLACE
-        "https://images.unsplash.com/photo-1538534658409-30f2502cb010?w=360&q=70&auto=format&fit=crop",  // TO REPLACE
-        "https://images.unsplash.com/photo-1617030524834-4a20aca6cd91?w=360&q=70&auto=format&fit=crop"   // TO REPLACE
+        "shared/work/veya-2.jpg",  // left: lobby lounge with sculpture (photo-21)
+        "shared/work/veya-1.jpg",  // middle: brunch spread (photo-26)
+        "shared/work/veya-3.jpg"   // right: frescoed dome (photo-08)
       ] },
-    { id: "art",    title: "Art & Creative Projects",      text: "A collection of my artwork, 3D modelling and creative explorations.",          cta: "Explore my art", url: "",  // TO ADD
+    { id: "art",    title: "Art & Creative Projects",      text: "A collection of my artwork, 3D modelling and creative explorations.",          cta: "Explore my art", url: "https://www.instagram.com/sairahgonzalez/",
       // Sketchbook pages, in order (use an even number: two pages show at a time). TEMPORARY placeholders
       // (free Unsplash images of public-domain drawings): replace each with your own, e.g. "shared/work/art-1.jpg".
       images: [
-        "https://images.unsplash.com/photo-1762968755027-0d8b2795099a?w=400&q=70&auto=format&fit=crop",  // TO REPLACE
-        "https://images.unsplash.com/photo-1761722623870-92c67920d08d?w=400&q=70&auto=format&fit=crop",  // TO REPLACE
-        "https://images.unsplash.com/photo-1762970443873-0de2fd4aa37d?w=400&q=70&auto=format&fit=crop",  // TO REPLACE
-        "https://images.unsplash.com/photo-1762114974411-6e2921da522c?w=400&q=70&auto=format&fit=crop"   // TO REPLACE
+        "shared/work/art-2.jpg",  // Sairah's magnolia (from her Instagram)
+        "shared/work/art-1.jpg",  // Sairah's coloured-pencil calligraphy (from her Instagram)
+        "shared/work/art-3.jpg",  // Sairah's graphite hair study (from her Instagram)
+        "shared/work/art-4.jpg"   // Sairah's gold calligraphy, turned to run down the page (from her Instagram)
       ] }
+  ],
+
+  // "Websites I've built" page (site 27). One card per website. shot = a full-length screenshot that
+  // scrolls inside the card; video = optional screen recording shown instead (plays silently on a loop);
+  // start = seconds into the video where it should begin and loop back to;
+  // url = the live site (optional; leave "" to show no Visit button);
+  // group: "other" lists it under "Other websites I've built" instead of the hospitality list.
+  websites: [
+    { name: "Epsom Stays", kind: "Boutique short-stay homes", note: "Epsom, Surrey", shot: "shared/work/site-epsom-full.jpg", video: "shared/work/site-epsom.mp4", url: "https://epsomstays.vercel.app/" },
+    { name: "On Cabin Time", kind: "Scandinavian-inspired cabin for two", note: "Faraday, Ontario", shot: "shared/work/site-ontario-full.jpg", url: "https://ontario-airbnb.vercel.app/" },
+    { name: "Seas the Day Together", kind: "Beachfront condo", note: "Panama City Beach", shot: "shared/work/site-seastheday-full.jpg", video: "shared/work/site-seastheday.mp4", url: "https://seastheday.oplex.ai/" },
+    { name: "Sunlit & Saltwater Escapes", kind: "Luxury vacation homes", note: "Florida Nature Coast", shot: "shared/work/site-floridaescapes-full.jpg", url: "https://floridaescapes.oplex.ai/" },
+    { name: "Oplex Builds", kind: "Scaffolding rental & access solutions", note: "Saudi Arabia", shot: "shared/work/site-oplexbuilds-full.jpg", url: "https://oplexbuilds.com/", group: "other" }
   ],
 
   building: {
