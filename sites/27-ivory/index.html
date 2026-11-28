@@ -15,16 +15,7 @@
 :root{--ivory:#f4efe5;--cream:#ebe3d4;--sand:#dfd3bf;--ink:#2c271f;--muted:#776e60;--glass:rgba(255,252,246,.42);--rim:rgba(255,255,255,.7);
 --k-bg:#f6f2ea;--k-fg:#2c271f;--k-muted:#776e60;--k-accent:#2c271f;--k-on:#f6f2ea;--k-line:rgba(44,39,31,.22);--k-field:rgba(255,255,255,.55);--btn-r:10px;--k-r:var(--btn-r);--k-font:Manrope,system-ui,sans-serif;--k-display:"Instrument Serif",serif;--k-dlg-r:28px}
 *{box-sizing:border-box}
-html{background:#efe8db linear-gradient(180deg,#f6f2ea 0%,#efe8db 45%,#e4d9c6 100%) fixed} /* on html, so the strip behind the scrollbar matches the page */
-/* page scrollbar: a slim warm-taupe pill, no track and no arrow buttons, so it sits quietly on the ivory.
-   Chrome/Edge/Safari use the ::-webkit-scrollbar rules (they ignore them if scrollbar-color is set);
-   Firefox gets the standard thin version. */
-::-webkit-scrollbar{width:10px;height:10px;background:transparent}
-::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
-::-webkit-scrollbar-button{display:none;width:0;height:0}
-::-webkit-scrollbar-thumb{background:rgba(44,39,31,.22);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
-::-webkit-scrollbar-thumb:hover{background-color:rgba(44,39,31,.38)}
-@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:rgba(44,39,31,.24) transparent}}
+html{background:#efe8db linear-gradient(180deg,#f6f2ea 0%,#efe8db 45%,#e4d9c6 100%) fixed}
 body{margin:0;min-height:100dvh;color:var(--ink);font:500 15px/1.45 Manrope,system-ui,sans-serif;background:transparent;overflow-x:hidden}
 button{font:inherit;color:inherit}
 a{color:inherit}

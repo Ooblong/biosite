@@ -54,9 +54,11 @@
 .pg-cell{position:relative;min-width:0}
 .pg-tile{display:block;position:relative;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:var(--pg-tile-r);overflow:hidden;background:#ccc;cursor:pointer}
 .pg-tile svg,.pg-tile img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--pg-filter,none)}
-.pg-play{position:absolute;left:5px;bottom:5px;width:20px;height:20px;display:grid;place-items:center;font-size:9px;color:#fff;background:rgba(0,0,0,.6);border-radius:50%}
-.pg-star{position:absolute;top:0;right:0;width:32px;height:32px;padding:0;font-size:16px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);background:none;border:0;cursor:pointer}
-.pg-star[aria-pressed=true]{color:#ffd23f}
+.pg-play{position:absolute;left:5px;bottom:5px;width:20px;height:20px;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.6);border-radius:50%}
+.pg-play svg{display:block;width:9px;height:9px;margin-left:1px} /* nudged right: a triangle looks centred when its weight is */
+.pg-star{position:absolute;top:0;right:0;width:32px;height:32px;padding:0;display:grid;place-items:center;color:#fff;background:none;border:0;cursor:pointer}
+.pg-star svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.pg-star[aria-pressed=true]{color:#ffd23f}.pg-star[aria-pressed=true] svg{fill:currentColor}
 .pg-empty{grid-column:1/-1;margin:0;padding:24px 8px;text-align:center;color:var(--pg-mut)}
 .pg-count{margin:0;padding:7px 10px 9px;font-size:11px;color:var(--pg-mut)}
 .pg-view{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--pg-bg)}

@@ -152,6 +152,9 @@
     ['1661264083807-5e6a54fb12da', 'Parrish Freeman', 'cream-building.jpg', 'photo', 'Trips']
   ];
   const photo = (i, w) => `<img src="https://images.unsplash.com/photo-${PHOTOS[i][0]}?w=${w}&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async">`;
+  // drawn icons (text symbols like ▶ ☆ turn into emoji on iPhones)
+  const PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.2 1.9 8.2 5 3.2 8.1Z" fill="currentColor" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/></svg>';
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.6 6.17.9-4.46 4.35 1.05 6.14L12 16.9l-5.51 2.9 1.05-6.14L3.08 9.3l6.17-.9Z" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   function demo(el) {
     const shot = S.product.screenshot;
     el.classList.add('pg');
@@ -178,7 +181,7 @@
     }
     function draw() {
       const L = list();
-      grid.innerHTML = L.map(x => `<div class="pg-cell"><button type="button" class="pg-tile" data-i="${x.i}" aria-label="Open ${esc(x.name)}">${pic(x.i, 240)}${x.type === 'video' ? '<span class="pg-play" aria-hidden="true">▶</span>' : ''}</button><button type="button" class="pg-star" data-s="${x.i}" aria-pressed="${stars.has(x.i)}" aria-label="Star ${esc(x.name)}">${stars.has(x.i) ? '★' : '☆'}</button></div>`).join('') || `<p class="pg-empty">No sample files match. Try “trips”.</p>`;
+      grid.innerHTML = L.map(x => `<div class="pg-cell"><button type="button" class="pg-tile" data-i="${x.i}" aria-label="Open ${esc(x.name)}">${pic(x.i, 240)}${x.type === 'video' ? `<span class="pg-play" aria-hidden="true">${PLAY}</span>` : ''}</button><button type="button" class="pg-star" data-s="${x.i}" aria-pressed="${stars.has(x.i)}" aria-label="Star ${esc(x.name)}">${STAR}</button></div>`).join('') || `<p class="pg-empty">No sample files match. Try “trips”.</p>`;
       count.textContent = `${L.length} of ${all.length} sample files`;
     }
     function show(i) {
