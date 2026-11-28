@@ -53,8 +53,12 @@ a{color:inherit}
 /* feathered edges: bubbles fade out on whichever side has more to scroll to */
 .chips{--l:0px;--r:0px;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);transition:--l .25s,--r .25s}
 .chips.more-l{--l:44px}.chips.more-r{--r:44px}
-.chips.glide{scroll-snap-type:none} /* snapping would fight the slow glide */
-.chips .track{display:flex;gap:8px;flex:none;will-change:transform}
+/* gliding row: moved by a transform, swiped by hand (vertical page scrolling still passes through) */
+.chips.glide{overflow:hidden;scroll-snap-type:none;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.chips.glide.dragging{cursor:grabbing}
+.chips .track{display:flex;gap:8px;flex:none;will-change:transform;backface-visibility:hidden}
+/* no live blur on these bubbles: it can't keep up with a fast swipe on iPhone; a soft solid fill looks the same here */
+.chips .chip{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,252,246,.62)}
 @property --l{syntax:"<length>";inherits:false;initial-value:0px}
 @property --r{syntax:"<length>";inherits:false;initial-value:0px}
 .chip{flex:none;scroll-snap-align:start;min-width:96px;padding:10px 14px;border-radius:18px}
@@ -263,37 +267,53 @@ if (still) {
   addEventListener('resize', edges);
   edges();
 } else {
-  // endless glide: two hidden copies of the bubbles follow the real ones, and the row
-  // quietly jumps back by one set's width, so it loops without a seam. Swiping works too.
+  // endless glide: the bubbles sit on a track with three identical sets, moved only by a GPU transform
+  // (no page scrolling involved, so iPhone Safari never has to redraw them mid-swipe). The visitor can
+  // drag it either way; on release it coasts with momentum, rests a moment, then eases back into the glide.
   const set = [...chips.children];
-  // the bubbles sit on an inner track: the scroll handles whole pixels, the track's
-  // GPU shift handles the fraction in between, so the glide never steps
   const track = document.createElement('div'); track.className = 'track';
-  set.forEach(c => track.append(c));
   for (let k = 0; k < 2; k++) set.forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); track.append(d); });
+  set.forEach((c, i) => track.insertBefore(c, track.children[set.length + i])); // real set in the middle
   chips.append(track);
   chips.classList.add('glide', 'more-l', 'more-r');
-  let setW = 0, pos = 0, last = 0, hold = 0, seen = true, v = 0, whole = -1;
+  let setW = 0, pos = 0, last = 0, hold = 0, seen = true, v = 0, coast = 0, drag = null;
   const SPEED = 12; // px per second: very slow
   const measure = () => { setW = track.children[set.length].offsetLeft - track.children[0].offsetLeft; };
-  const wrap = () => { if (pos < setW * .5) pos += setW; else if (pos > setW * 1.5) pos -= setW; };
-  const paint = () => {
-    const w = Math.floor(pos);
-    if (w !== whole) { whole = w; chips.scrollLeft = w; }
-    track.style.transform = `translate3d(${-(pos - w).toFixed(3)}px,0,0)`;
+  const wrap = () => { pos = ((pos % setW) + setW) % setW; };
+  const paint = () => { track.style.transform = `translate3d(${(-(setW + pos)).toFixed(2)}px,0,0)`; };
+  measure(); paint(); // starts lined up exactly like before
+  chips.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, y: e.clientY, pos, t: performance.now(), lastX: e.clientX, lastT: performance.now(), on: false, id: e.pointerId };
+    coast = 0; v = 0; hold = Infinity;
+  });
+  chips.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.on) { if (Math.abs(dx) < 4) return; drag.on = true; chips.setPointerCapture(e.pointerId); chips.classList.add('dragging'); }
+    const now = performance.now(), dt = Math.max(1, now - drag.lastT);
+    coast = Math.max(-2.5, Math.min(2.5, -(e.clientX - drag.lastX) / dt)); // px per ms, for the momentum after letting go
+    drag.lastX = e.clientX; drag.lastT = now;
+    pos = drag.pos - dx; wrap(); paint();
+  });
+  const release = () => {
+    if (!drag) return;
+    if (!drag.on || performance.now() - drag.lastT > 80) coast = 0; // a still finger means no throw
+    drag = null; chips.classList.remove('dragging'); hold = performance.now() + (coast ? 0 : 1500);
   };
-  measure(); pos = setW; paint(); // starts lined up exactly like before
-  // pause while the visitor touches or scrolls it, then ease back in from where they left it
-  const pause = () => { hold = performance.now() + 2500; v = 0; track.style.transform = ''; };
-  ['pointerdown', 'touchstart', 'wheel'].forEach(t => chips.addEventListener(t, pause, { passive: true }));
-  chips.addEventListener('scroll', () => { if (performance.now() < hold) { pos = whole = chips.scrollLeft; const before = pos; wrap(); if (pos !== before) paint(); } }, { passive: true });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => chips.addEventListener(t, release));
   new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(chips);
-  addEventListener('resize', () => { const f = pos / (setW || 1); measure(); pos = f * setW; whole = -1; paint(); });
+  // re-measure whenever the bubbles change width (the web font arriving, rotating the phone)
+  new ResizeObserver(() => { const f = pos / (setW || 1); measure(); pos = f * setW; paint(); }).observe(track);
   const tick = now => {
     const dt = Math.min(64, now - (last || now)); last = now;
-    if (seen && !document.hidden && now > hold) {
-      v += (SPEED - v) * Math.min(1, dt / 900); // gentle ease back up to speed
-      pos += v * dt / 1000; wrap(); paint();
+    if (seen && !document.hidden && !drag) {
+      if (coast) { // momentum after a throw, slowing smoothly to a stop
+        pos += coast * dt; coast *= Math.pow(.94, dt / 16); wrap(); paint();
+        if (Math.abs(coast) < .02) { coast = 0; hold = now + 1500; }
+      } else if (now > hold) {
+        v += (SPEED - v) * Math.min(1, dt / 900); // gentle ease back up to speed
+        pos += v * dt / 1000; wrap(); paint();
+      }
     }
     requestAnimationFrame(tick);
   };

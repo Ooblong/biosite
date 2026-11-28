@@ -14,10 +14,11 @@ window.SITE = {
   },
 
   socials: [
-    { id: "instagram", label: "Instagram", url: "" },   // TO ADD
-    { id: "tiktok",    label: "TikTok",    url: "" },   // TO ADD
-    { id: "youtube",   label: "YouTube",   url: "" },   // TO ADD
-    { id: "facebook",  label: "Facebook",  url: "" }    // TO ADD
+    { id: "instagram", label: "Instagram", url: "https://www.instagram.com/saisai.gonzalez/" },
+    { id: "tiktok",    label: "TikTok",    url: "https://www.tiktok.com/@saisaigonzalez" },
+    { id: "youtube",   label: "YouTube",   url: "https://www.youtube.com/@saisai.creates" },
+    { id: "facebook",  label: "Facebook",  url: "https://www.facebook.com/share/1DUgxLUCnJ/" },
+    { id: "pinterest", label: "Pinterest", url: "https://www.pinterest.com/saisaigonzalezz/" }
   ],
 
   product: {

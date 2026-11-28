@@ -86,7 +86,7 @@ const T = {
   '15-pixel-quest': async p => { await p.keyboard.press('ArrowRight'); return p.isVisible('[data-panel=hero]'); },
   '16-sticker-sheet': async p => { const d = p.locator('.deco').first(); const b = await d.boundingBox(); await p.mouse.move(b.x + 20, b.y + 20); await p.mouse.down(); await p.mouse.move(b.x + 80, b.y + 90, { steps: 5 }); await p.mouse.up(); const a = await d.boundingBox(); return Math.abs(a.x - b.x) > 30; },
   '17-aurora-glass': async p => p.evaluate(() => !!document.querySelector('#gl').getContext('webgl')),
-  '18-bento': async p => { await p.click('#socs .soc'); await p.waitForTimeout(200); return /not added yet/.test(await p.textContent('.k-toast')); },
+  '18-bento': async p => { const h = await p.getAttribute('#socs .soc', 'href'); return (h || '').startsWith('https://'); }, // social buttons are real links now
   '19-swiss-poster': async p => { await p.click('.jump'); await p.waitForTimeout(900); return p.evaluate(() => Math.abs(document.querySelector('#feat').getBoundingClientRect().top) < 40); },
   '20-zine': async p => { await p.click('#n'); await p.waitForTimeout(900); return /Page 2/.test(await p.textContent('#pn')); },
   '21-airmail': async p => { await p.click('#seal'); await p.waitForTimeout(900); return p.isVisible('#letter'); },
