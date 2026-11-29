@@ -34,7 +34,19 @@
 .k-lab{font-size:13px;color:var(--k-muted,#666)}
 .k-free{display:inline-block;padding:2px 8px;font-weight:800;color:var(--k-on,#fff);background:var(--k-accent,#111);border-radius:99px}
 .k-note{margin:14px 0 0!important;font-size:13px;color:var(--k-muted,#666)}
-.k-x{position:absolute;top:6px;right:6px;width:44px;height:44px;font:400 26px/1 system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer}
+.k-x{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;padding:0;color:inherit;background:none;border:0;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.k-x svg{display:block} /* a drawn ×, centred exactly (a text × sits off-centre in most fonts) */
+.k-x:focus{outline:none}
+.k-x:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.k-dlg:focus{outline:none}
+
+/* Shiny deep-gold word: a gold gradient with a soft light sweeping across it every few seconds. */
+.k-shine{display:inline-block;padding:0 .04em;color:#9a7426;
+ background:linear-gradient(105deg,#6f4f12 0%,#9a7426 30%,#c89b3c 42%,#fff1c2 50%,#c89b3c 58%,#9a7426 70%,#6f4f12 100%);
+ background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;animation:k-shine 3.6s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes k-shine{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){.k-shine{animation:none;background-position:50% 0}}
 .k-prev{width:min(560px,calc(100vw - 24px));padding:48px 14px 14px}
 
 /* Download success: the pop-up wipes over to "Congratulations, Name!" */
@@ -91,3 +103,36 @@
 .pg-meta span{color:var(--pg-mut);white-space:nowrap}
 .pg-close{min-height:38px;font:inherit;font-weight:600;color:var(--pg-on);background:var(--pg-acc);border:0;border-radius:7px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.k-dlg[open]{animation:none}.k-btn,.k-toast{transition:none}}
+
+/* ── "Get it free" pop-up as a mini landing page ──────────────────────────
+   badge → orbiting photos → headline → description → desktop note → form → privacy → details */
+.k-get{text-align:center;padding:22px 22px 18px}
+.kg-badge{display:inline-flex;align-items:center;gap:.3em;margin:2px auto 0!important;padding:7px 13px;font:700 11px/1 var(--k-font,system-ui,sans-serif);letter-spacing:.09em;text-transform:uppercase;
+ color:var(--k-fg,#111);background:var(--k-field,rgba(0,0,0,.04));border:1px solid var(--k-line,rgba(0,0,0,.12));border-radius:999px}
+.kg-badge .k-shine{padding:0}
+.kg-orbit{position:relative;height:156px;margin:4px -10px 8px}
+.og{position:absolute;inset:0}
+.og-card{position:absolute;left:50%;top:50%;width:76px;aspect-ratio:4/5;margin:0;padding:4px;box-sizing:border-box;background:#fffdf8;border-radius:9px;will-change:transform,filter;
+ box-shadow:0 1px 2px rgba(60,45,25,.14),0 calc(5px + 9px * var(--d,0)) calc(12px + 16px * var(--d,0)) -7px rgba(60,45,25,calc(.2 + .16 * var(--d,0)))}
+.og-card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;background:#e9e1d2}
+.k-dlg .kg-title{margin:0 auto 8px;max-width:17ch;font-size:33px;line-height:1.04;text-wrap:balance}
+.k-dlg .kg-desc{margin:0 auto 14px;max-width:33ch;font-size:15px;line-height:1.5;color:var(--k-muted,#666);text-wrap:pretty}
+.k-dlg .kg-req{display:inline-flex;align-items:center;gap:7px;margin:0 auto 16px;padding:7px 13px;font-size:13px;font-weight:600;line-height:1.2;
+ color:var(--k-fg,#111);background:var(--k-field,rgba(0,0,0,.04));border:1px solid var(--k-line,rgba(0,0,0,.12));border-radius:999px}
+.kg-req svg{flex:none}
+.kg-privacy svg{display:inline-block;vertical-align:-2px;margin-right:5px}
+.k-get .k-form{text-align:left;gap:9px}
+.k-get .k-in{min-height:50px}
+.k-get .k-btn[type=submit]{min-height:52px;font-size:16px}
+.k-dlg .kg-privacy{display:block;text-align:center;margin:14px auto 0;max-width:34ch;font-size:13px;color:var(--k-muted,#666)}
+.kg-privacy a{color:inherit;text-underline-offset:2px;white-space:nowrap}
+.kg-more{margin-top:14px;padding-top:4px;border-top:1px solid var(--k-line,rgba(0,0,0,.12));text-align:left;font-size:13.5px;color:var(--k-muted,#666)}
+.kg-more summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;font-weight:600;color:var(--k-fg,#111);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.kg-more summary::-webkit-details-marker{display:none}
+.kg-more summary:after{content:"";width:6px;height:6px;margin-top:-3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+.kg-more[open] summary:after{margin-top:3px;transform:rotate(-135deg)}
+.kg-more ul{margin:2px 0 4px;padding-left:18px;line-height:1.5}
+.kg-more li+li{margin-top:5px}
+@media (max-width:360px){.og-card{width:66px}.kg-orbit{height:136px}.k-dlg .kg-title{font-size:29px}}
+@media (max-height:640px){.kg-orbit{height:124px}.og-card{width:64px}}
+@media (prefers-reduced-motion:reduce){.kg-more summary:after{transition:none}}

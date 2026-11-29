@@ -118,9 +118,22 @@ window.SITE = {
     consent: "Also email me about future products and offers (optional)"
   },
 
+  // The "Get it free" pop-up: a mini landing page for the Photo Gallery App
   download: {
-    title: "Get your free Photo Gallery App",   // the heading of the "Get it free" pop-up
-    intro: "I'll email you the link to the app.",
+    badge: "Free digital product",              // the small label at the top
+    shine: "Free",                              // the word of the badge that is shiny gold
+    title: "Your memories, beautifully organised.",
+    intro: "A free desktop photo gallery app to rediscover and enjoy your favourite photographs.",
+    requirement: "Desktop app · Chrome or Edge",   // always visible, above the form
+    button: "Get my free app →",
+    privacy: "Your photos stay on your computer.",
+    detailsLabel: "Requirements & details",     // the expandable section under the form
+    details: [
+      "Works in Chrome or Edge on a Windows or Mac computer. It doesn't run on phones or tablets, or in Safari or Firefox.",
+      "Needs an internet connection the first time you open it.",
+      "Reads your photos straight from your computer or hard drive. Nothing is copied or uploaded.",
+      "Arrives by email: tap the button in the email to open it."
+    ],
     optIn: "Also add me to the newsletter (optional)"
   },
 

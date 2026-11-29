@@ -103,7 +103,7 @@
     const kind = opts.kind || el.dataset.form;
     const id = `k${++n}`;
     const dl = kind === 'download';
-    const btn = opts.button || el.dataset.btn || (dl ? 'Email me the app' : 'Subscribe');
+    const btn = opts.button || el.dataset.btn || (dl ? (S.download.button || 'Email me the app') : 'Subscribe');
     const ph = opts.placeholder || el.dataset.ph || 'you@email.com';
     const opt = dl ? S.download.optIn : S.newsletter.consent;
     el.innerHTML = `<form class="k-form" novalidate>
@@ -305,22 +305,75 @@
   function dlg(cls, html) {
     const d = document.createElement('dialog');
     d.className = 'k-dlg ' + cls;
-    d.innerHTML = `<button type="button" class="k-x" aria-label="Close">×</button>${html}`;
+    d.innerHTML = `<button type="button" class="k-x" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>${html}`;
     document.body.append(d);
+    // Opening focuses the pop-up itself, not the × button (which made phones draw a box around it).
+    // Keyboard users still reach the × with Tab and see a ring there.
+    d.tabIndex = -1;
+    const show = d.showModal.bind(d);
+    d.showModal = () => { show(); d.focus({ preventScroll: true }); };
     $('.k-x', d).onclick = () => d.close();
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
     return d;
+  }
+  // Orbiting photos: sample photos float round a gently tilted circle. Front ones are larger and
+  // brighter, back ones smaller and softer, each with a slow bob. Runs only while the pop-up is open.
+  function orbit(el, dialog) {
+    const TILT = [-5, 4, -3, 6, -6, 3];
+    el.innerHTML = `<div class="og">${PHOTOS.map((p, i) => `<figure class="og-card" style="--t:${TILT[i % TILT.length]}deg"><img src="https://images.unsplash.com/photo-${p[0]}?w=240&q=72&auto=format&fit=crop" alt="" decoding="async"></figure>`).join('')}</div>`;
+    const cards = $$('.og-card', el), n = cards.length, TAU = Math.PI * 2;
+    let a = -Math.PI / 2, last = 0, raf = 0;
+    const place = now => {
+      const w = el.clientWidth || 300, rx = Math.min(128, w * 0.36), ry = Math.min(30, w * 0.08);
+      cards.forEach((c, i) => {
+        const t = a + i * TAU / n, depth = (Math.sin(t) + 1) / 2;        // 0 = back, 1 = front
+        const bob = reduced ? 0 : Math.sin(now / 1500 + i * 1.7) * 3;
+        const x = Math.cos(t) * rx, y = Math.sin(t) * ry + bob, s = 0.68 + depth * 0.32;
+        c.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(var(--t))`;
+        c.style.zIndex = String(10 + Math.round(depth * 20));
+        c.style.filter = `brightness(${(0.82 + depth * 0.18).toFixed(3)}) saturate(${(0.85 + depth * 0.15).toFixed(3)})`;
+        c.style.setProperty('--d', depth.toFixed(3));                    // deeper shadow at the front
+      });
+    };
+    const tick = now => {
+      if (!dialog.open) { raf = 0; return; }
+      a += Math.min(50, now - (last || now)) * TAU / 38000;              // one slow lap every ~38 s
+      last = now; place(now);
+      raf = requestAnimationFrame(tick);
+    };
+    place(0);
+    el._play = () => { if (reduced || raf) return; last = 0; raf = requestAnimationFrame(tick); };
+  }
+
+  // One word of a heading in shiny gold (set in shared/content.js → download → shine)
+  function shine(text, word) {
+    const t = esc(text);
+    if (!word) return t;
+    const w = esc(word), i = t.toLowerCase().indexOf(w.toLowerCase());
+    return i < 0 ? t : `${t.slice(0, i)}<span class="k-shine">${t.slice(i, i + w.length)}</span>${t.slice(i + w.length)}`;
   }
   let getD, prevD;
   function openGet() {
     const p = S.product;
     if (!getD) {
-      getD = dlg('k-get', `<p class="k-lab"><span class="k-free">${esc(p.price)}</span> ${esc(p.kind)}</p>
-        <h2>${esc(S.download.title || p.name)}</h2><p>${esc(S.download.intro)}</p><div data-form="download"></div>
-        <p class="k-note">${esc(p.compatNote)} <a href="${ROOT}privacy.html">Privacy policy</a></p>`);
+      // A mini landing page: badge, orbiting photos, headline, form, privacy line, details to expand
+      const D = S.download;
+      const MONITOR = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20h7M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      const LOCK = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+      getD = dlg('k-get', `<p class="kg-badge">${shine(D.badge || p.price, D.shine)}</p>
+        <div class="kg-orbit" aria-hidden="true"></div>
+        <h2 class="kg-title">${esc(D.title || p.name)}</h2>
+        <p class="kg-desc">${esc(D.intro)}</p>
+        ${D.requirement ? `<p class="kg-req">${MONITOR}<span>${esc(D.requirement)}</span></p>` : ''}
+        <div data-form="download"></div>
+        <p class="kg-privacy">${LOCK}<span>${esc(D.privacy || '')} <a href="${ROOT}privacy.html">Privacy policy</a></span></p>
+        ${(D.details || []).length ? `<details class="kg-more"><summary>${esc(D.detailsLabel || 'Details')}</summary><ul>${D.details.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}`);
       form($('[data-form]', getD));
+      orbit($('.kg-orbit', getD), getD);
     }
     getD.showModal();
+    const og = $('.kg-orbit', getD);
+    if (og && og._play) og._play();
   }
   function openPreview() {
     if (!prevD) { prevD = dlg('k-prev', `<div class="k-demo"></div><button type="button" class="k-btn k-wide" data-get>Get it free</button>`); demo($('.k-demo', prevD)); }

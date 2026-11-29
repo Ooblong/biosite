@@ -200,12 +200,9 @@ a{color:inherit}
 .fan.mono .fc img{filter:grayscale(1) contrast(1.18) brightness(.96)}
 .fan.mono .fc:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22);pointer-events:none}
 @media(max-width:359px){.wk.brand{grid-template-columns:minmax(0,1fr) 170px}.fan{left:104px;scale:.88}}
-/* "Get it free" pop-up: email field on top, full-width "Email me the app" button below */
+/* "Get it free" pop-up: fields stacked, full-width button (the rest of its design is in shared/kit.css) */
 .k-get .k-row,.news .k-row{flex-direction:column} /* same stacked layout for the Get updates sign-up */
 .k-get .k-in,.k-get .k-btn,.news .k-in,.news .k-btn{flex:none;width:100%}
-.k-get .k-free{margin-right:6px} /* a little air between "Free" and "Desktop HTML app" */
-.k-get>h2+p{display:none} /* no "I'll email you the app." line: the button says it */
-.k-get>h2{margin-bottom:16px}
 .news .k-chk{display:none} /* no extra "future products and offers" opt-in on the Get updates card */
 .news{margin-top:52px} /* same gap as between the My Creative Work cards */
 .news h2{margin:0 0 6px;font:400 32px/1 "Instrument Serif",serif}
