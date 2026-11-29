@@ -72,7 +72,8 @@ window.SITE = {
         "shared/work/brand-cards/c04.webp", "shared/work/brand-cards/c05.webp", "shared/work/brand-cards/c06.webp",
         "shared/work/brand-cards/c07.webp", "shared/work/brand-cards/c08.webp", "shared/work/brand-cards/c09.webp",
         "shared/work/brand-cards/c10.webp", "shared/work/brand-cards/c11.webp", "shared/work/brand-cards/c12.webp",
-        "shared/work/brand-cards/c13.webp", "shared/work/brand-cards/c14.webp"
+        "shared/work/brand-cards/c13.webp", "shared/work/brand-cards/c14.webp",
+        "shared/work/brand-cards/cover.webp"   // top card: the portfolio cover (what shows when the fan is closed)
       ] },
     { id: "veya",   title: "Travel & Hospitality Content", text: "Photography and videography for brands, destinations and experiences.", cta: "Explore Veya", url: "https://sairahgonzalez.oplex.ai/",
       // The three Polaroids (left, middle on top, right): Sairah's own photos from sairahgonzalez.oplex.ai.

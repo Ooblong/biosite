@@ -184,9 +184,7 @@ a{color:inherit}
 .brd{grid-area:br;position:relative;height:160px;margin:0 -12px -40px 0}
 .fan{--cw:80px;--ch:45px;position:absolute;left:124px;top:38px;width:0;height:0}
 .fan-in{position:absolute;inset:0;transform:translateX(calc(var(--cw)/-2))}
-.fc{position:absolute;left:0;top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);margin:0;border-radius:4px;overflow:hidden;transform-origin:0 50%;background:#e9e1d2;
- box-shadow:0 1px 1px rgba(60,45,25,.16),0 4px 10px -3px rgba(60,45,25,.28);will-change:transform}
-.fc:not(:last-child){box-shadow:0 1px 2px rgba(60,45,25,.12),0 3px 8px -4px rgba(60,45,25,.22)}
+.fc{position:absolute;left:0;top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);margin:0;overflow:hidden;transform-origin:0 50%;background:#e9e1d2;will-change:transform} /* square corners, no shadow */
 .fc img{display:block;width:100%;height:100%;object-fit:cover}
 /* look: "editorial" → original type-led cards in the style of the Framer demo: black, ivory and black-and-white photo cards */
 .fc.ed{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:0 6px;box-sizing:border-box;color:#f4f0e8;background:#141210}
@@ -198,7 +196,7 @@ a{color:inherit}
 .fc.ed s{left:6px}.fc.ed u{right:6px}
 .fc.ed:before{content:"";position:absolute;left:6px;right:6px;bottom:5px;border-top:.5px solid currentColor;opacity:.35}
 /* look: "mono" in shared/content.js → black-and-white editorial cards, like the Framer demo */
-.fan.mono .fc{background:#111;box-shadow:0 1px 1px rgba(20,16,12,.22),0 5px 12px -3px rgba(20,16,12,.34)}
+.fan.mono .fc{background:#111}
 .fan.mono .fc img{filter:grayscale(1) contrast(1.18) brightness(.96)}
 .fan.mono .fc:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22);pointer-events:none}
 @media(max-width:359px){.wk.brand{grid-template-columns:minmax(0,1fr) 170px}.fan{left:104px;scale:.88}}
