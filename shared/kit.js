@@ -93,6 +93,7 @@
   let n = 0;
   const FAIL = {
     not_configured: 'Not connected yet. Email delivery still needs setting up, so nothing was sent.',
+    missing_name: 'Add your first name so I know who to celebrate.',
     invalid_email: 'That email address doesn\'t look right. Check it and try again.',
     rate_limited: 'Too many tries. Wait a few minutes and try again.',
     provider_error: 'The email service didn\'t accept that. Nothing was sent. Try again in a moment.',
@@ -106,7 +107,9 @@
     const ph = opts.placeholder || el.dataset.ph || 'you@email.com';
     const opt = dl ? S.download.optIn : S.newsletter.consent;
     el.innerHTML = `<form class="k-form" novalidate>
-      <div class="k-row">
+      <div class="k-row">${dl ? `
+        <label class="k-vh" for="${id}n">First name</label>
+        <input class="k-in k-name" id="${id}n" type="text" name="first_name" required autocomplete="given-name" autocapitalize="words" maxlength="40" placeholder="Your first name">` : ''}
         <label class="k-vh" for="${id}">Email address</label>
         <input class="k-in" id="${id}" type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="${esc(ph)}">
         <button class="k-btn" type="submit">${esc(btn)}</button>
@@ -120,21 +123,115 @@
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const email = f.email.value.trim();
+      if (dl && !cleanName(f.first_name.value)) { say(FAIL.missing_name, 'err'); f.first_name.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say(FAIL.invalid_email, 'err'); f.email.focus(); return; }
       sub.disabled = true; sub.dataset.label = sub.textContent; sub.textContent = 'Sending…'; say('', '');
       try {
         const body = { email, kind, website: f.website.value };
+        const name = dl ? cleanName(f.first_name.value) : '';
+        if (name) body.first_name = name;
         if (dl) body.newsletter = f.opt.checked; else { body.newsletter = true; body.marketing = f.opt.checked; }
         const r = await fetch(ROOT + 'api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.ok && (d.sent || d.subscribed)) {
-          if (dl) say(d.already ? `${email} already has it. Look for the earlier email with your download link.` : d.subscribeFailed ? `Check ${email} and tap the button in the email to download. (The newsletter sign-up didn't go through.)` : `Check ${email} and tap the button in the email to download. Open it on your computer.`, 'ok');
+          if (dl) celebrate(el, { name, email, already: d.already, subscribeFailed: d.subscribeFailed });
           else say(`Subscribed ${email}.`, 'ok');
           f.reset(); f.dispatchEvent(new CustomEvent('bio:success', { bubbles: true, detail: { kind, email } }));
         } else say(FAIL[d.error] || (r.status === 404 ? FAIL.not_configured : FAIL.provider_error), 'err');
       } catch { say(FAIL.offline, 'err'); }
       sub.disabled = false; sub.textContent = sub.dataset.label;
     });
+  }
+
+  /* ── download success: "Congratulations, Name!" + emoji confetti ── */
+  // "sarah  o'neil" → "Sarah O'neil"; kept short and plain
+  function cleanName(v) {
+    const s = String(v || '').replace(/[<>"{}\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    return s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : '';
+  }
+  function celebrate(el, { name, email, already, subscribeFailed }) {
+    const host = el.closest('.k-dlg') || el;           // in the pop-up: the whole pop-up turns over
+    const app = esc(S.product && S.product.name || 'the app');
+    const hi = name ? `, ${esc(name)}` : '';
+    const box = document.createElement('div');
+    box.className = 'k-yay';
+    box.setAttribute('role', 'status');
+    box.innerHTML = already
+      ? `<div class="k-yay-badge" aria-hidden="true">👋</div>
+         <h2>Welcome back${hi}!</h2>
+         <p>You already have the ${app}. Look for the email <b>“Your ${app} is ready”</b> in <b>${esc(email)}</b>.</p>
+         <p class="k-yay-tip">Can’t find it? Check your junk or spam folder.</p>
+         <button type="button" class="k-btn k-wide" data-yay-done>Done</button>`
+      : `<div class="k-yay-badge" aria-hidden="true">🎉</div>
+         <h2>Congratulations${hi}!</h2>
+         <p>Your ${app} is on its way to <b>${esc(email)}</b>.</p>
+         <ol class="k-yay-steps">
+           <li>Open the email and tap <b>Open ${app}</b>.</li>
+           <li>It runs on a computer, in <b>Chrome</b> or <b>Edge</b>.</li>
+         </ol>
+         <p class="k-yay-tip">Not there in a minute? Check your junk or spam folder.</p>
+         ${subscribeFailed ? '<p class="k-yay-tip">The newsletter sign-up didn’t go through, but your app is on its way.</p>' : ''}
+         ${reduced ? '' : '<button type="button" class="k-yay-party" data-yay-party>🎉 Click to celebrate!</button>'}
+         <button type="button" class="k-btn k-wide" data-yay-done>Done</button>`;
+    host.classList.add('k-done');
+    host.append(box);
+    host.scrollTop = 0;
+    const reset = () => { box.remove(); host.classList.remove('k-done'); };
+    $('[data-yay-done]', box).onclick = () => { host.tagName === 'DIALOG' ? host.close() : reset(); };
+    const party = $('[data-yay-party]', box);
+    if (party) party.onclick = () => confetti();                      // as many times as they like
+    if (host.tagName === 'DIALOG') host.addEventListener('close', reset, { once: true });   // fresh form next time
+    if (!already) confetti();
+  }
+
+  // Emoji confetti bursting in from both sides of the screen. Real emoji characters, so iPhones and Macs
+  // show Apple's own emoji. Shown in a popover so it sits above the open pop-up (both live in the top layer).
+  function confetti() {
+    if (reduced || document.querySelectorAll('.k-confetti').length >= 4) return;   // a few bursts at once is plenty
+    const EMOJI = ['🎉', '🥳', '🎊', '✨', '📸', '🎉', '🎊'];
+    const layer = document.createElement('div');
+    layer.className = 'k-confetti';
+    layer.setAttribute('aria-hidden', 'true');
+    const pop = typeof layer.showPopover === 'function';
+    if (pop) layer.popover = 'manual';
+    (pop ? document.body : (openDlg() || document.body)).append(layer);
+    if (pop) layer.showPopover();
+    const W = innerWidth, H = innerHeight, small = W < 600, bits = [];
+    const burst = (count, delay) => {
+      for (let i = 0; i < count; i++) {
+        const left = i % 2 === 0, s = document.createElement('span');
+        s.textContent = EMOJI[(Math.random() * EMOJI.length) | 0];
+        s.style.fontSize = (small ? 20 : 24) + Math.random() * (small ? 16 : 22) + 'px';
+        layer.append(s);
+        const speed = (small ? 0.75 : 1) * (11 + Math.random() * 9);
+        const angle = (-55 - Math.random() * 25) * Math.PI / 180;          // up and inward, from each side
+        bits.push({ s, delay, x: left ? -30 : W + 30, y: H * (0.62 + Math.random() * 0.22),
+          vx: Math.cos(angle) * speed * (left ? 1 : -1), vy: Math.sin(angle) * speed,
+          r: Math.random() * 360, vr: (Math.random() - .5) * 14, life: 2300 + Math.random() * 900 });
+      }
+    };
+    burst(small ? 34 : 50, 0);
+    burst(small ? 18 : 26, 320);
+    let t0 = 0, last = 0;
+    const tick = now => {
+      if (!t0) t0 = last = now;
+      const k = Math.min(3, (now - last) / 16.67); last = now;              // same speed on 60 Hz and 120 Hz screens
+      let alive = 0;
+      for (const b of bits) {
+        const t = now - t0 - b.delay;
+        if (t < 0) { alive++; continue; }
+        if (t > b.life) { b.s.style.opacity = 0; continue; }
+        alive++;
+        const air = Math.pow(0.992, k);
+        b.vy += 0.32 * k; b.vx *= air; b.vy *= air;                         // gravity and a little air
+        b.x += b.vx * k; b.y += b.vy * k; b.r += b.vr * k;
+        b.s.style.transform = `translate3d(${b.x}px,${b.y}px,0) rotate(${b.r}deg)`;
+        b.s.style.opacity = t > b.life - 500 ? (b.life - t) / 500 : 1;
+      }
+      if (alive) requestAnimationFrame(tick);
+      else { if (pop) layer.hidePopover(); layer.remove(); }
+    };
+    requestAnimationFrame(tick);
   }
 
   /* ── product preview ───────────────────────────────── */
@@ -219,7 +316,7 @@
     const p = S.product;
     if (!getD) {
       getD = dlg('k-get', `<p class="k-lab"><span class="k-free">${esc(p.price)}</span> ${esc(p.kind)}</p>
-        <h2>${esc(p.name)}</h2><p>${esc(S.download.intro)}</p><div data-form="download"></div>
+        <h2>${esc(S.download.title || p.name)}</h2><p>${esc(S.download.intro)}</p><div data-form="download"></div>
         <p class="k-note">${esc(p.compatNote)} <a href="${ROOT}privacy.html">Privacy policy</a></p>`);
       form($('[data-form]', getD));
     }

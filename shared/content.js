@@ -119,6 +119,7 @@ window.SITE = {
   },
 
   download: {
+    title: "Get your free Photo Gallery App",   // the heading of the "Get it free" pop-up
     intro: "I'll email you the link to the app.",
     optIn: "Also add me to the newsletter (optional)"
   },
