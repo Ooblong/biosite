@@ -1,10 +1,15 @@
-// Real email delivery through Resend (https://resend.com/docs). No credentials, no sending.
-const API = () => process.env.RESEND_API_BASE || 'https://api.resend.com';
+// Sign-ups go to Kit (https://kit.com, API v4: https://developers.kit.com). No key, no sending.
+// Kit does the emailing itself:
+//  - Download: the visitor is added to the "My Photo Gallery" form (KIT_DOWNLOAD_FORM_ID). In Kit, an
+//    automation "When a subscriber joins this form → send the download email" delivers the app.
+//  - Newsletter: the visitor gets the newsletter tag (KIT_NEWSLETTER_TAG_ID). Only people with that tag
+//    should receive newsletters; download-only people did not ask for them.
+const API = () => process.env.KIT_API_BASE || 'https://api.kit.com';
 const hits = new Map();
 
 export function configured() {
   const e = process.env;
-  return { email: !!(e.RESEND_API_KEY && e.EMAIL_FROM), download: !!e.PRODUCT_DOWNLOAD_URL };
+  return { email: !!e.KIT_API_KEY, download: !!(e.KIT_API_KEY && e.KIT_DOWNLOAD_FORM_ID), newsletter: !!(e.KIT_API_KEY && e.KIT_NEWSLETTER_TAG_ID) };
 }
 
 function limited(ip) {
@@ -15,36 +20,22 @@ function limited(ip) {
 }
 
 const validEmail = s => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const id = v => encodeURIComponent(String(v).trim());
 
-function resend(path, body, extra = {}) {
-  return fetch(API() + path, {
+async function kit(path, body) {
+  const r = await fetch(API() + path, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', ...extra },
+    headers: { 'X-Kit-Api-Key': process.env.KIT_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(body)
   });
+  return r.status;      // 201 = added, 200 = was already there
 }
+const ok = s => s === 200 || s === 201;
 
-async function addContact(email, marketing) {
-  const segments = [];
-  if (process.env.RESEND_NEWSLETTER_SEGMENT_ID) segments.push({ id: process.env.RESEND_NEWSLETTER_SEGMENT_ID });
-  if (marketing && process.env.RESEND_MARKETING_SEGMENT_ID) segments.push({ id: process.env.RESEND_MARKETING_SEGMENT_ID });
-  const r = await resend('/contacts', { email, unsubscribed: false, ...(segments.length ? { segments } : {}) });
-  return r.ok || r.status === 409;      // already on the list still counts as subscribed
-}
-
-async function sendDownload(email) {
-  const url = process.env.PRODUCT_DOWNLOAD_URL;
-  const day = new Date().toISOString().slice(0, 10);
-  const r = await resend('/emails', {
-    from: process.env.EMAIL_FROM,
-    to: email,
-    subject: 'Your My Photo Gallery download link',
-    text: `Here is your download link for My Photo Gallery:\n\n${url}\n\nIt is a desktop app, so open this link on your computer.\n\nSairah González`,
-    html: `<p>Here is your download link for My Photo Gallery:</p><p><a href="${esc(url)}">Download My Photo Gallery</a></p><p>It is a desktop app, so open this link on your computer.</p><p>Sairah González</p>`
-  }, { 'Idempotency-Key': `download-${email}-${day}`.slice(0, 256) });
-  return r.ok;
-}
+// Kit only adds existing subscribers to forms and tags, so create (or find) them first
+const createSubscriber = email => kit('/v4/subscribers', { email_address: email });
+const addToForm = (form, email) => kit(`/v4/forms/${id(form)}/subscribers`, { email_address: email });
+const tag = (t, email) => kit(`/v4/tags/${id(t)}/subscribers`, { email_address: email });
 
 export async function subscribe({ email, kind, newsletter, marketing, website }, ip = 'local') {
   if (website) return [200, { ok: true, sent: false }];           // hidden field, only bots fill it
@@ -53,18 +44,27 @@ export async function subscribe({ email, kind, newsletter, marketing, website },
   if (!validEmail(email)) return [400, { ok: false, error: 'invalid_email' }];
   if (!['download', 'newsletter'].includes(kind)) return [400, { ok: false, error: 'invalid_kind' }];
 
-  const c = configured();
-  if (!c.email || (kind === 'download' && !c.download)) return [503, { ok: false, error: 'not_configured' }];
+  const c = configured(), e = process.env;
+  if (!c[kind]) return [503, { ok: false, error: 'not_configured' }];
 
   try {
+    if (!ok(await createSubscriber(email))) return [502, { ok: false, error: 'provider_error' }];
+
     if (kind === 'newsletter') {
-      const ok = await addContact(email, marketing === true);
-      return ok ? [200, { ok: true, subscribed: true }] : [502, { ok: false, error: 'provider_error' }];
+      if (!ok(await tag(e.KIT_NEWSLETTER_TAG_ID, email))) return [502, { ok: false, error: 'provider_error' }];
+      if (marketing === true && e.KIT_MARKETING_TAG_ID) await tag(e.KIT_MARKETING_TAG_ID, email);
+      return [200, { ok: true, subscribed: true }];
     }
-    if (!(await sendDownload(email))) return [502, { ok: false, error: 'provider_error' }];
+
+    const joined = await addToForm(e.KIT_DOWNLOAD_FORM_ID, email);
+    if (!ok(joined)) return [502, { ok: false, error: 'provider_error' }];
     let subscribed = false, subscribeFailed = false;
-    if (newsletter === true) { subscribed = await addContact(email, false); subscribeFailed = !subscribed; }
-    return [200, { ok: true, sent: true, subscribed, subscribeFailed }];
+    if (newsletter === true) {
+      subscribed = !!e.KIT_NEWSLETTER_TAG_ID && ok(await tag(e.KIT_NEWSLETTER_TAG_ID, email));
+      subscribeFailed = !subscribed;
+    }
+    // 200 = already on the form: Kit's automation only runs once per person, so no new email goes out
+    return [200, { ok: true, sent: true, already: joined === 200, subscribed, subscribeFailed }];
   } catch {
     return [502, { ok: false, error: 'provider_error' }];
   }

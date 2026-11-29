@@ -190,7 +190,7 @@ async function setup(){const S=window.SITE;let st=null;try{const r=await fetch('
   row(S.product.details.length>0,'Product details','Add lines to <code>product.details</code>'),
   row(!!S.product.screenshot,'Real product screenshot','Set <code>product.screenshot</code>. Until then, sites show a clearly labelled illustrative preview.'),
   row(S.links.every(l=>l.action||l.url),'Links','Links without a <code>url</code> show "Coming soon"'),
-  row(st&&st.email,'Email sending (Resend)',st?'Set <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> in .env':'Server not reachable from this page, so this could not be checked'),
+  row(st&&st.email,'Email sending (Kit)',st?'Set <code>KIT_API_KEY</code>, <code>KIT_DOWNLOAD_FORM_ID</code> and <code>KIT_NEWSLETTER_TAG_ID</code> in .env':'Server not reachable from this page, so this could not be checked'),
   row(st&&st.download,'Download link',st?'Set <code>PRODUCT_DOWNLOAD_URL</code> in .env':'Server not reachable, could not check'),
   row(false,'Privacy policy review','privacy.html is a starting draft. Have it checked before launch.')
  ].join('');$('#setup').showModal()}

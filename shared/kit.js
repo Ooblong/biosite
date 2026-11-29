@@ -128,7 +128,7 @@
         const r = await fetch(ROOT + 'api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.ok && (d.sent || d.subscribed)) {
-          if (dl) say(d.subscribeFailed ? `Sent to ${email}, but the newsletter sign-up didn't go through.` : `Sent to ${email}. Open it on your computer.`, 'ok');
+          if (dl) say(d.already ? `${email} already has it. Look for the earlier email with your download link.` : d.subscribeFailed ? `On its way to ${email}, but the newsletter sign-up didn't go through.` : `On its way to ${email}. Open it on your computer.`, 'ok');
           else say(`Subscribed ${email}.`, 'ok');
           f.reset(); f.dispatchEvent(new CustomEvent('bio:success', { bubbles: true, detail: { kind, email } }));
         } else say(FAIL[d.error] || (r.status === 404 ? FAIL.not_configured : FAIL.provider_error), 'err');
