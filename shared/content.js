@@ -47,7 +47,33 @@ window.SITE = {
   // "My Creative Work" cards (shown on site 27). Add each url when ready: portfolio or Instagram.
   work: [
     { id: "web",    title: "Websites I've built",          text: "Custom websites for Airbnbs, hotels, cafés and hospitality brands.", cta: "Explore my work", url: "websites.html" },  // opens the Websites page on site 27
-    { id: "brand",  title: "Branding & Marketing",         text: "Brand identities, visual design and marketing projects created through Oplex Digital.", cta: "Explore Oplex Digital", url: "portfolio/" },  // opens the portfolio page on site 27 (sites/27-ivory/portfolio/); floating brand boards: shared/work/branding.webp
+    { id: "brand",  title: "Branding & Marketing",         text: "Brand identities, visual design and marketing projects created through Oplex Digital.", cta: "Explore Oplex Digital", url: "portfolio/",  // opens the portfolio page on site 27 (sites/27-ivory/portfolio/)
+      look: "color",  // "color" = the slides in full colour; "mono" = the slides in black and white; "editorial" = the type cards below
+      // Editorial cards (bottom of the stack first, the last one is the card on top). theme: "dark" or "light"; img = a black-and-white photo card
+      editorial: [
+        { title: "Sama",         sub: "Brand identity",      img: "shared/work/brand-cards/c01.webp" },
+        { title: "Oplex",        sub: "Digital studio",      theme: "dark" },
+        { title: "Curecode",     sub: "Motion graphics",     img: "shared/work/brand-cards/c02.webp" },
+        { title: "Logos",        sub: "Selected marks",      theme: "light" },
+        { title: "Smart UPVC",   sub: "Social campaign",     img: "shared/work/brand-cards/c03.webp" },
+        { title: "Wintech",      sub: "Social campaign",     theme: "dark" },
+        { title: "Ajyal",        sub: "Web & Google Ads",    img: "shared/work/brand-cards/c08.webp" },
+        { title: "3M",           sub: "Identity system",     theme: "light" },
+        { title: "Amel Reef",    sub: "Restaurant campaign", img: "shared/work/brand-cards/c12.webp" },
+        { title: "Swisscare",    sub: "Brand strategy",      theme: "dark" },
+        { title: "Promo",        sub: "Video edits",         img: "shared/work/brand-cards/c10.webp" },
+        { title: "Christmas",    sub: "Seasonal campaign",   theme: "light" },
+        { title: "DAYM",         sub: "Brand identity",      img: "shared/work/brand-cards/c13.webp" },
+        { title: "Sairah",       sub: "Branding & Marketing", theme: "dark" }
+      ],
+      // The fanning cards: slides from the portfolio PDF, 16:9. The last one is the top of the stack.
+      images: [
+        "shared/work/brand-cards/c01.webp", "shared/work/brand-cards/c02.webp", "shared/work/brand-cards/c03.webp",
+        "shared/work/brand-cards/c04.webp", "shared/work/brand-cards/c05.webp", "shared/work/brand-cards/c06.webp",
+        "shared/work/brand-cards/c07.webp", "shared/work/brand-cards/c08.webp", "shared/work/brand-cards/c09.webp",
+        "shared/work/brand-cards/c10.webp", "shared/work/brand-cards/c11.webp", "shared/work/brand-cards/c12.webp",
+        "shared/work/brand-cards/c13.webp", "shared/work/brand-cards/c14.webp"
+      ] },
     { id: "veya",   title: "Travel & Hospitality Content", text: "Photography and videography for brands, destinations and experiences.", cta: "Explore Veya", url: "https://sairahgonzalez.oplex.ai/",
       // The three Polaroids (left, middle on top, right): Sairah's own photos from sairahgonzalez.oplex.ai.
       // Swap any of them by replacing the file or changing its path.

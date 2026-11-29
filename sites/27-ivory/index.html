@@ -175,19 +175,33 @@ a{color:inherit}
 @keyframes sk-pen{50%{transform:translateY(-5px) rotate(-13.5deg)}}
 @keyframes sk-pensh{50%{opacity:.6;transform:translateY(5px) scaleX(.92)}}
 @media(max-width:359px){.wk.art{grid-template-columns:minmax(0,1fr) 170px}.skb{scale:.86;transform-origin:100% 0;translate:0 -50px}}
-/* brand: a floating set of brand-identity boards breaking out of the top-right corner, like the laptop, Polaroids and sketchbook */
+/* brand: a stack of portfolio slides that fans out into a full circle by itself, holds, folds back and repeats.
+   Each card turns about its left edge; the whole fan slides so the stack sits centred at rest. Played by brandFan() below. */
 .wk.brand{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t br" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:34px}
 .wk.brand h3{grid-area:t;align-self:end;padding-bottom:4px}
 .wk.brand p{grid-area:d;margin-top:2px}
 .wk.brand .cta{grid-area:c;justify-content:center;width:100%}
 .brd{grid-area:br;position:relative;height:160px;margin:0 -12px -40px 0}
-.brd-in{position:absolute;right:-4px;top:-42px;width:148px;aspect-ratio:480/504}
-.brd-sh{position:absolute;left:14%;right:6%;bottom:2%;height:16%;border-radius:50%;background:rgba(70,52,30,.30);filter:blur(12px);animation:brd-sh 6s ease-in-out infinite}
-.brd-fl{position:absolute;inset:0;animation:brd-fl 6s ease-in-out infinite}
-.brd-fl img{display:block;width:100%;height:100%}
-@keyframes brd-fl{50%{transform:translateY(-5px)}}
-@keyframes brd-sh{50%{opacity:.72;transform:scaleX(.94)}}
-@media(max-width:359px){.wk.brand{grid-template-columns:minmax(0,1fr) 170px}.brd-in{width:136px}}
+.fan{--cw:80px;--ch:45px;position:absolute;left:124px;top:38px;width:0;height:0}
+.fan-in{position:absolute;inset:0;transform:translateX(calc(var(--cw)/-2))}
+.fc{position:absolute;left:0;top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);margin:0;border-radius:4px;overflow:hidden;transform-origin:0 50%;background:#e9e1d2;
+ box-shadow:0 1px 1px rgba(60,45,25,.16),0 4px 10px -3px rgba(60,45,25,.28);will-change:transform}
+.fc:not(:last-child){box-shadow:0 1px 2px rgba(60,45,25,.12),0 3px 8px -4px rgba(60,45,25,.22)}
+.fc img{display:block;width:100%;height:100%;object-fit:cover}
+/* look: "editorial" → original type-led cards in the style of the Framer demo: black, ivory and black-and-white photo cards */
+.fc.ed{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:0 6px;box-sizing:border-box;color:#f4f0e8;background:#141210}
+.fc.ed.light{color:#141210;background:#f3efe6}
+.fc.ed img{position:absolute;inset:0;filter:grayscale(1) contrast(1.15) brightness(.62)}
+.fc.ed b{position:relative;display:block;font:400 var(--fs,13px)/.92 "Instrument Serif",serif;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.fc.ed i{position:relative;display:block;margin-top:2px;font:600 3.6px/1.2 Manrope,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;opacity:.72}
+.fc.ed s,.fc.ed u{position:absolute;top:4px;font:600 3.4px/1 Manrope,sans-serif;letter-spacing:.12em;text-decoration:none;opacity:.6}
+.fc.ed s{left:6px}.fc.ed u{right:6px}
+.fc.ed:before{content:"";position:absolute;left:6px;right:6px;bottom:5px;border-top:.5px solid currentColor;opacity:.35}
+/* look: "mono" in shared/content.js → black-and-white editorial cards, like the Framer demo */
+.fan.mono .fc{background:#111;box-shadow:0 1px 1px rgba(20,16,12,.22),0 5px 12px -3px rgba(20,16,12,.34)}
+.fan.mono .fc img{filter:grayscale(1) contrast(1.18) brightness(.96)}
+.fan.mono .fc:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22);pointer-events:none}
+@media(max-width:359px){.wk.brand{grid-template-columns:minmax(0,1fr) 170px}.fan{left:104px;scale:.88}}
 /* "Get it free" pop-up: email field on top, full-width "Email me the app" button below */
 .k-get .k-row,.news .k-row{flex-direction:column} /* same stacked layout for the Get updates sign-up */
 .k-get .k-in,.k-get .k-btn,.news .k-in,.news .k-btn{flex:none;width:100%}
@@ -205,7 +219,7 @@ footer{margin-top:22px;text-align:center;font-size:13px;color:var(--muted)}
 footer p{margin:4px 0 0}
 
 @media(min-width:760px){.hero{height:min(56vh,480px)}}
-@media(prefers-reduced-motion:reduce){.hero.in img,.rise,.mac-sh,.mac-fl,.pol,.sk-fl,.sk-sh,.sk-pen,.sk-pen:after,.brd-fl,.brd-sh{animation:none}.wk.veya:hover .pols{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero.in img,.rise,.mac-sh,.mac-fl,.pol,.sk-fl,.sk-sh,.sk-pen,.sk-pen:after{animation:none}.wk.veya:hover .pols{transform:none}}
 </style>
 </head>
 <body>
@@ -340,8 +354,16 @@ const cta = w => w.url
   : `<button type="button" class="cta" data-unset="${esc(w.title)} link">${esc(w.cta)}</button>`;
 const art = {
   web: `<div class="mac" aria-hidden="true"><img class="mac-sh" src="../../shared/work/macbook-shadow.webp" alt="" decoding="async"><div class="mac-fl"><div class="mac-scr"><img class="mac-page" src="../../shared/work/site-epsom-full.jpg" alt="" decoding="async"></div><img src="../../shared/work/macbook.webp" alt="" decoding="async"></div></div>`,
-  // Branding: a floating set of brand-identity boards (shared/work/branding.webp)
-  brand: `<div class="brd" aria-hidden="true"><div class="brd-in"><div class="brd-sh"></div><div class="brd-fl"><img src="../../shared/work/branding.webp" alt="" loading="lazy" decoding="async"></div></div></div>`,
+  // Branding: a fan of portfolio slides. The card images are set in shared/content.js (work → brand → images)
+  brand: w => {
+    const src = s => /^https?:/.test(s) ? esc(s) : '../../' + esc(s);
+    const img = s => `<img src="${src(s)}" alt="" loading="lazy" decoding="async">`;
+    const ed = w.look === 'editorial' && (w.editorial || []).length;
+    const cards = ed
+      ? w.editorial.map((c, i) => `<figure class="fc ed ${c.img ? 'photo' : esc(c.theme || 'dark')}" style="--fs:${Math.min(14, 66 / (c.title.length * .5)).toFixed(1)}px">${c.img ? img(c.img) : ''}<s>${String(i + 1).padStart(2, '0')}</s><u>SG</u><b>${esc(c.title)}</b><i>${esc(c.sub || '')}</i></figure>`)
+      : (w.images || []).map(s => `<figure class="fc">${img(s)}</figure>`);
+    return cards.length ? `<div class="brd" aria-hidden="true"><div class="fan${w.look === 'mono' ? ' mono' : ''}"><div class="fan-in">${cards.join('')}</div></div></div>` : '';
+  },
   // Veya: three floating Polaroids. Each photo is set in shared/content.js (work → veya → images)
   veya: w => (w.images || []).length
     ? `<div class="pols" aria-hidden="true">${w.images.slice(0, 3).map((src, i) => `<figure class="pol p${i + 1}"><img src="${/^https?:/.test(src) ? esc(src) : '../../' + esc(src)}" alt="" loading="lazy" decoding="async"></figure>`).join('')}</div>` : '',
@@ -451,6 +473,36 @@ function sketchbook(root, images) {
 }
 const skb = document.querySelector('.skb');
 if (skb) sketchbook(skb, (S.work.find(w => w.id === 'art') || {}).images || []);
+
+// The branding fan: stacked → opens into a full circle (springy) → holds → folds back → rests, on a loop.
+// Pauses while off screen; with reduced motion it simply shows the open circle.
+function brandFan(root) {
+  const cards = [...root.querySelectorAll('.fc')].reverse(), n = cards.length;   // the last card is the top of the stack
+  if (!n) return;
+  const step = 360 / n, tilt = -22, cw = root.querySelector('.fc').offsetWidth || 80;
+  const rest = () => 'rotate(0deg)',   // folded: every card exactly on top of the next, so it reads as one card
+        open = k => `rotate(${tilt + k * step}deg)`;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    cards.forEach((c, k) => c.style.transform = open(k)); root.querySelector('.fan-in').style.transform = 'none'; return;
+  }
+  const T = 7600, SPRING = 'cubic-bezier(.2,1.18,.35,1)', BACK = 'cubic-bezier(.6,0,.3,1)';
+  const anims = cards.map((c, k) => c.animate([
+    { offset: 0, transform: rest(k) },
+    { offset: .16, transform: rest(k), easing: SPRING },
+    { offset: .42, transform: open(k) },
+    { offset: .68, transform: open(k), easing: BACK },
+    { offset: .88, transform: rest(k) },
+    { offset: 1, transform: rest(k) }
+  ], { duration: T, iterations: Infinity }));
+  const slide = root.querySelector('.fan-in'), off = `translateX(${-cw / 2}px)`;
+  anims.push(slide.animate([
+    { offset: 0, transform: off }, { offset: .16, transform: off, easing: SPRING }, { offset: .42, transform: 'none' },
+    { offset: .68, transform: 'none', easing: BACK }, { offset: .88, transform: off }, { offset: 1, transform: off }
+  ], { duration: T, iterations: Infinity }));
+  new IntersectionObserver(([e]) => anims.forEach(a => e.isIntersecting ? a.play() : a.pause())).observe(root);
+}
+const fan = document.querySelector('.fan');
+if (fan) brandFan(fan);
 
 // fit the screenshot into the laptop screen in perspective (corners measured from the laptop image, as fractions)
 const SCREEN = [[0.31024, 0.04071], [0.81339, 0.24071], [0.69764, 0.60973], [0.20866, 0.40708]];
