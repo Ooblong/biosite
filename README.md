@@ -32,7 +32,7 @@ Open the gallery and press **Setup checklist** to see live status. In short:
 - Product details: `product.details`
 - A real product screenshot: `product.screenshot` (until then each site shows an interactive preview with sample pictures, labelled "Illustrative preview")
 - Links for resources, apps, prompts, guides and projects (they show "Coming soon" until set)
-- Email delivery: sign-ups go to Kit. Copy `.env.example` to `.env` (or add the same values in Vercel) with the Kit API key, the download form ID and the newsletter tag ID. Kit sends the download email through an automation set up in Kit.
+- Email delivery: sign-ups go to Kit. Copy `.env.example` to `.env` (or add the same values in Vercel) with the Kit API key and the download form ID. Newsletter sign-ups get the Kit tag named "Newsletter". Kit sends the download through the form's confirmation email (set up in the form's settings in Kit).
 - Have `privacy.html` reviewed
 
 Nothing is faked. Until email is set up, the forms tell visitors "Not connected yet … nothing was sent".

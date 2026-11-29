@@ -23,20 +23,20 @@ window.SITE = {
   ],
 
   product: {
-    name: "My Photo Gallery",
+    name: "Photo Gallery App",
     price: "Free",
     kind: "Desktop HTML app",
     description: "Browse, search, filter and organise the photos and videos stored on your computer or external hard drive.",
     promise: "No cloud storage. No subscriptions.",
     compat: "Desktop only",
-    compatNote: "Runs on a computer, not on phones or tablets. On your phone? Get the link by email and open it on your computer.",
+    compatNote: "Works in Chrome or Edge on a computer (not on phones, Safari or Firefox). Needs internet the first time. Your photos stay on your computer: nothing is uploaded.",
     screenshot: "",                   // TO ADD: real screenshot. Replaces the illustrative preview everywhere.
     details: []                       // TO ADD: your product details, one string per line
   },
 
   // featured: true highlights a link. A link with no url shows as "Coming soon".
   links: [
-    { id: "gallery",   label: "My Photo Gallery",          note: "Free desktop app", tag: "Free", featured: true, action: "get" },
+    { id: "gallery",   label: "Photo Gallery App",         note: "Free desktop app", tag: "Free", featured: true, action: "get" },
     { id: "resources", label: "Free resources",            note: "Coming soon", url: "" },
     { id: "apps",      label: "Apps",                      note: "Coming soon", url: "" },
     { id: "prompts",   label: "Prompts",                   note: "Coming soon", url: "" },
@@ -119,7 +119,7 @@ window.SITE = {
   },
 
   download: {
-    intro: "I'll email you the app.",
+    intro: "I'll email you the link to the app.",
     optIn: "Also add me to the newsletter (optional)"
   },
 

@@ -128,7 +128,7 @@
         const r = await fetch(ROOT + 'api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.ok && (d.sent || d.subscribed)) {
-          if (dl) say(d.already ? `${email} already has it. Look for the earlier email with your download link.` : d.subscribeFailed ? `On its way to ${email}, but the newsletter sign-up didn't go through.` : `On its way to ${email}. Open it on your computer.`, 'ok');
+          if (dl) say(d.already ? `${email} already has it. Look for the earlier email with your download link.` : d.subscribeFailed ? `Check ${email} and tap the button in the email to download. (The newsletter sign-up didn't go through.)` : `Check ${email} and tap the button in the email to download. Open it on your computer.`, 'ok');
           else say(`Subscribed ${email}.`, 'ok');
           f.reset(); f.dispatchEvent(new CustomEvent('bio:success', { bubbles: true, detail: { kind, email } }));
         } else say(FAIL[d.error] || (r.status === 404 ? FAIL.not_configured : FAIL.provider_error), 'err');
@@ -220,7 +220,7 @@
     if (!getD) {
       getD = dlg('k-get', `<p class="k-lab"><span class="k-free">${esc(p.price)}</span> ${esc(p.kind)}</p>
         <h2>${esc(p.name)}</h2><p>${esc(S.download.intro)}</p><div data-form="download"></div>
-        <p class="k-note">${esc(p.compatNote)}</p>`);
+        <p class="k-note">${esc(p.compatNote)} <a href="${ROOT}privacy.html">Privacy policy</a></p>`);
       form($('[data-form]', getD));
     }
     getD.showModal();
@@ -239,6 +239,7 @@
     $$('[data-form]', root).forEach(el => { if (!el.firstChild) form(el); });
     $$('[data-demo]', root).forEach(el => { if (!el.firstChild) demo(el); });
     $$('[data-privacy]', root).forEach(a => { a.href = ROOT + 'privacy.html'; });
+    $$('[data-credits]', root).forEach(a => { a.href = ROOT + 'privacy.html#credits'; });
     $$('[data-contact]', root).forEach(a => {
       if (S.footer.email) a.href = 'mailto:' + S.footer.email;
       else { a.href = '#'; a.dataset.unset = 'Contact email'; }

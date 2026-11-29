@@ -18,6 +18,8 @@
     { "source": "/portfolio", "destination": "/portfolio/", "permanent": false },
     { "source": "/sites/27-ivory/portfolio", "destination": "/portfolio/", "permanent": false },
     { "source": "/sites/27-ivory/portfolio/", "destination": "/portfolio/", "permanent": false },
-    { "source": "/sites/27-ivory/portfolio/index.html", "destination": "/portfolio/", "permanent": false }
+    { "source": "/sites/27-ivory/portfolio/index.html", "destination": "/portfolio/", "permanent": false },
+    { "source": "/library", "destination": "/library/", "permanent": false },
+    { "source": "/library/start", "destination": "/library/start/", "permanent": false }
   ]
 }
