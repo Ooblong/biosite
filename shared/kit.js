@@ -135,12 +135,35 @@
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.ok && (d.sent || d.subscribed)) {
           if (dl) celebrate(el, { name, email, already: d.already, subscribeFailed: d.subscribeFailed });
-          else say(`Subscribed ${email}.`, 'ok');
+          else if (!thanks(el)) say(`Subscribed ${email}.`, 'ok');
           f.reset(); f.dispatchEvent(new CustomEvent('bio:success', { bubbles: true, detail: { kind, email } }));
         } else say(FAIL[d.error] || (r.status === 404 ? FAIL.not_configured : FAIL.provider_error), 'err');
       } catch { say(FAIL.offline, 'err'); }
       sub.disabled = false; sub.textContent = sub.dataset.label;
     });
+  }
+
+  /* ── newsletter success: the card turns into a quiet thank-you, in place ── */
+  // The form fades and settles away, then a drawn check mark in a thin circle, two champagne sparkles
+  // and the message fade in. The card keeps its height, so nothing below it moves.
+  function thanks(el) {
+    const T = S.newsletter && S.newsletter.thanks;
+    if (!T) return false;
+    const card = el.closest('.news, [data-news]') || el.parentElement;
+    const SP = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.7 5.6 3.4 9.3 10 10-6.6.7-9.3 4.4-10 10-.7-5.6-3.4-9.3-10-10 6.6-.7 9.3-4.4 10-10Z"/></svg>';
+    card.style.minHeight = card.offsetHeight + 'px';
+    card.classList.add('k-thx-out');
+    const box = document.createElement('div');
+    box.className = 'k-thanks';
+    box.setAttribute('role', 'status');
+    box.innerHTML = `<div class="kt-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle class="kt-ring" cx="24" cy="24" r="22"/><path class="kt-tick" d="M15.5 24.5l6 6 11-12.5"/></svg>
+        <i class="kt-sp a">${SP}</i><i class="kt-sp b">${SP}</i></div>
+      <h2>${esc(T.title)}</h2>
+      <p>${esc(T.text)}</p>
+      <p class="kt-sign">${esc(T.sign).replace('♡', '♡︎')}</p>`;    // ♡ stays a fine outline heart, not an emoji
+    setTimeout(() => { card.classList.add('k-thanked'); card.append(box); }, reduced ? 0 : 280);
+    return true;
   }
 
   /* ── download success: "A little gift for you." ─────────────────────────

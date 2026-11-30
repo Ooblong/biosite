@@ -100,8 +100,8 @@ window.SITE = {
   // url = the live site (optional; leave "" to show no Visit button);
   // group: "other" lists it under "Other websites I've built" instead of the hospitality list.
   websites: [
-    { name: "Epsom Stays", kind: "Boutique short-stay homes", note: "Epsom, Surrey", shot: "shared/work/site-epsom-full.jpg", video: "shared/work/site-epsom.mp4", url: "https://epsomstays.vercel.app/" },
-    { name: "On Cabin Time", kind: "Scandinavian-inspired cabin for two", note: "Faraday, Ontario", shot: "shared/work/site-ontario-full.jpg", url: "https://ontario-airbnb.vercel.app/" },
+    { name: "Epsom Stays", kind: "Boutique short-stay homes", note: "Epsom, Surrey", shot: "shared/work/site-epsom-full.jpg", video: "shared/work/site-epsom.mp4", url: "https://epsomstays.oplex.ai/" },
+    { name: "On Cabin Time", kind: "Scandinavian-inspired cabin for two", note: "Faraday, Ontario", shot: "shared/work/site-ontario-full.jpg", url: "https://oncabintime.oplex.ai/" },
     { name: "Seas the Day Together", kind: "Beachfront condo", note: "Panama City Beach", shot: "shared/work/site-seastheday-full.jpg", video: "shared/work/site-seastheday.mp4", url: "https://seastheday.oplex.ai/" },
     { name: "Sunlit & Saltwater Escapes", kind: "Luxury vacation homes", note: "Florida Nature Coast", shot: "shared/work/site-floridaescapes-full.jpg", url: "https://floridaescapes.oplex.ai/" },
     { name: "Oplex Builds", kind: "Scaffolding rental & access solutions", note: "Saudi Arabia", shot: "shared/work/site-oplexbuilds-full.jpg", url: "https://oplexbuilds.com/", group: "other" }
@@ -115,7 +115,13 @@ window.SITE = {
 
   newsletter: {
     intro: "Get updates when new apps, prompts and guides are ready.",
-    consent: "Also email me about future products and offers (optional)"
+    consent: "Also email me about future products and offers (optional)",
+    // shown in the card after someone subscribes
+    thanks: {
+      title: "You're on the list!",
+      text: "Thank you for being here. I'll keep you in the loop when something new is ready.",
+      sign: "See you in your inbox ♡"
+    }
   },
 
   // The "Get it free" pop-up: a mini landing page for the Photo Gallery App

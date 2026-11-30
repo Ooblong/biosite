@@ -202,3 +202,24 @@
 @media (max-width:360px){.og-card{width:66px}.kg-orbit{height:136px}.k-dlg .kg-title{font-size:29px}}
 @media (max-height:640px){.kg-orbit{height:124px}.og-card{width:64px}}
 @media (prefers-reduced-motion:reduce){.kg-more summary:after{transition:none}}
+
+/* ── newsletter success: the card turns into a thank-you in place (no pop-up, same height) ── */
+.k-thx-out>:not(.k-thanks){opacity:0;transform:translateY(-4px) scale(.98);transition:opacity .28s ease,transform .28s ease}
+.k-thanked{display:flex;flex-direction:column;justify-content:center}
+.k-thanked>:not(.k-thanks){display:none}
+.k-thanks{text-align:center;animation:kt-in .65s cubic-bezier(.22,1,.36,1) both}
+@keyframes kt-in{from{opacity:0;transform:scale(.97)}}
+.kt-mark{position:relative;width:46px;height:46px;margin:2px auto 12px}
+.kt-mark>svg{display:block;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.kt-ring{stroke:var(--k-muted,#8a8073);stroke-opacity:.55;stroke-width:1.2;stroke-dasharray:139;stroke-dashoffset:139;animation:kt-draw .75s .15s cubic-bezier(.65,0,.35,1) forwards}
+.kt-tick{stroke:var(--k-fg,#2c271f);stroke-width:1.7;stroke-dasharray:30;stroke-dashoffset:30;animation:kt-draw .42s .75s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes kt-draw{to{stroke-dashoffset:0}}
+.kt-sp{position:absolute;fill:#cdae72;opacity:0;animation:kt-spark 3.2s ease-in-out infinite}
+.kt-sp svg{display:block;width:100%;height:100%}
+.kt-sp.a{width:10px;height:10px;right:-12px;top:-4px;animation-delay:1.1s}
+.kt-sp.b{width:6px;height:6px;left:-9px;bottom:3px;animation-delay:1.7s}
+@keyframes kt-spark{0%,100%{opacity:0;transform:scale(.5) rotate(0)}40%{opacity:1;transform:scale(1) rotate(35deg)}70%{opacity:.55}}
+.k-thanks h2{margin:0 0 8px}
+.k-thanks p{margin:0 auto 10px;max-width:30ch}
+.k-thanks .kt-sign{margin:0;font:italic 400 19px/1.2 var(--k-display,Georgia,serif);color:var(--k-fg,#2c271f)}
+@media (prefers-reduced-motion:reduce){.k-thx-out>:not(.k-thanks){transition:none}.k-thanks,.kt-ring,.kt-tick,.kt-sp{animation:none}.kt-ring,.kt-tick{stroke-dashoffset:0}.kt-sp{opacity:.8}}
