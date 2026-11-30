@@ -157,6 +157,22 @@
   // photograph inside. Seen at a slight angle. The flap opens smoothly and the photo slides gently up.
   function envelope() {
     const pic = PHOTOS[2] || PHOTOS[0];
+    // glitter: tiny gold specks in the open space around the envelope: never on the envelope, never over the
+    // card below it. Each area gets a set number of specks, spaced out with a little randomness.
+    // (Coordinates are inside the 240-wide gift box; the envelope spans x 30–210, the card starts at y 126.)
+    const R = (a, b) => a + Math.random() * (b - a);
+    const zones = [                                  // [count, x from, x to, y from, y to, spread along y?]
+      [8, -28, 18, 0, 112, true],                    // left of the envelope
+      [8, 222, 268, 0, 112, true],                   // right of the envelope
+      [5, 46, 194, -18, -2, false]                   // above the open flap
+    ];
+    const sparks = zones.flatMap(([n, x0, x1, y0, y1, alongY]) => Array.from({ length: n }, (_, i) => {
+      const slot = (alongY ? (y1 - y0) : (x1 - x0)) / n;                // even slots, jittered inside
+      const x = alongY ? R(x0, x1) : x0 + slot * (i + R(.15, .85));
+      const y = alongY ? y0 + slot * (i + R(.15, .85)) : R(y0, y1);
+      const s = R(1.8, 4.4).toFixed(1);
+      return `<i class="glt" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--s:${s}px;--d:${R(1.7, 4.3).toFixed(2)}s;--t:${R(1.3, 2.8).toFixed(2)}s"></i>`;
+    })).join('');
     return `<div class="gift" aria-hidden="true"><div class="gift-float">
         <div class="env-shadow"></div>
         <div class="env-in"><div class="env">
@@ -166,6 +182,7 @@
           <figure class="env-photo"><img src="https://images.unsplash.com/photo-${pic[0]}?w=320&q=78&auto=format&fit=crop" alt="" decoding="async"></figure>
           <div class="env-front"><span class="emb"><small>Photo</small><b>Gallery</b><small>App</small></span></div>
         </div></div>
+        ${sparks}
       </div></div>`;
   }
   function celebrate(el, { name, email, already, subscribeFailed }) {

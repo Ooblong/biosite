@@ -97,6 +97,11 @@
 .flap-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;clip-path:path('M0 66L7 9Q8.5 1 17 1L159 1Q167.5 1 169 9L176 66Z')}
 .flap-face.in{background:linear-gradient(0deg,rgba(90,70,40,.12),transparent 30%),var(--grain),linear-gradient(180deg,#ebe4d7,#e2d9c8)}
 .flap-face.out{transform:rotateX(180deg);background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.2) 46%,transparent 60%),linear-gradient(180deg,rgba(90,70,40,.1),transparent 18%),var(--grain),linear-gradient(0deg,#f1ece2,#e9e2d4)}
+/* glitter: tiny glinting specks of gold and champagne around the envelope once it is open */
+.glt{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,#fff6dc 0%,#e6bf6b 38%,#b88a36 72%,rgba(184,138,54,0) 100%);box-shadow:0 0 5px 1px rgba(205,160,70,.6),0 0 1px rgba(120,85,25,.5); /* deeper gold, so it shows on the dark backdrop and the cream card */
+ animation:g-glitter var(--t) var(--d) ease-in-out infinite}
+@keyframes g-glitter{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
 
 .k-dlg .k-yay h2{margin:4px 0 8px;font-size:32px;line-height:1.05}
 .k-dlg .gs-sub{margin:0 auto 10px;max-width:30ch;font-size:15.5px;line-height:1.45;color:var(--k-fg,#111);text-wrap:balance}
@@ -120,7 +125,7 @@
 .k-confetti{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;pointer-events:none;z-index:2147483647}
 .k-confetti:popover-open{display:block}
 .k-confetti span{position:absolute;left:0;top:0;will-change:transform,opacity}
-@media (prefers-reduced-motion:reduce){.k-yay,.gift-float,.env-in,.env-shadow{animation:none}
+@media (prefers-reduced-motion:reduce){.k-yay,.gift-float,.env-in,.env-shadow{animation:none}.glt{animation:none;opacity:.8}
  .env-flap{animation:none;transform:translateZ(-4px) rotateX(0deg)}.env-photo{animation:none;transform:translateZ(-1.5px) translateY(-70px)}}
 
 /* Product preview. Sites restyle through --pg-* variables */

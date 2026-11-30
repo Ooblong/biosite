@@ -46,8 +46,8 @@ window.SITE = {
 
   // "My Creative Work" cards (shown on site 27). Add each url when ready: portfolio or Instagram.
   work: [
-    { id: "web",    title: "Websites I've built",          text: "Custom websites for Airbnbs, hotels, cafés and hospitality brands.", cta: "Explore my work", url: "websites.html" },  // opens the Websites page on site 27
-    { id: "brand",  title: "Branding & Marketing",         text: "Brand identities, visual design and marketing projects created through Oplex Digital.", cta: "Explore Oplex Digital", url: "portfolio/",  // opens the portfolio page on site 27 (sites/27-ivory/portfolio/)
+    { id: "web",    title: "Websites I've built",          text: "Custom websites for Airbnbs, hotels, cafés and hospitality brands.", cta: "Explore my websites", url: "websites.html" },  // opens the Websites page on site 27
+    { id: "brand",  title: "Branding & Marketing",         text: "Brand identities, visual design and marketing projects created through Oplex Digital.", cta: "Explore Oplex", url: "portfolio/",  // opens the portfolio page on site 27 (sites/27-ivory/portfolio/)
       look: "color",  // "color" = the slides in full colour; "mono" = the slides in black and white; "editorial" = the type cards below
       // Editorial cards (bottom of the stack first, the last one is the card on top). theme: "dark" or "light"; img = a black-and-white photo card
       editorial: [
