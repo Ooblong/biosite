@@ -129,6 +129,8 @@ a{color:inherit}
 .mac-sh{-webkit-mask:linear-gradient(90deg,#000 62%,transparent 90%);mask:linear-gradient(90deg,#000 62%,transparent 90%);transform-origin:68% 84%;animation:mac-sh 5.5s ease-in-out infinite}
 .mac-fl{animation:mac-fl 5.5s ease-in-out infinite}
 .mac-scr{width:1512px!important;height:982px!important;transform-origin:0 0;overflow:hidden;border-radius:44px;background:#f6f3ec} /* the screen: rounded like the real one, so no square corner pokes past the lid */
+.mac-notch{width:1512px!important;height:982px!important;transform-origin:0 0;pointer-events:none} /* sits over the screen with the same tilt (see fitScreen) */
+.mac-notch:before{content:"";position:absolute;left:662px;top:-13px;width:188px;height:41px;border-radius:0 0 16px 16px;background:#1d1d1d} /* the camera notch: tucks up under the bezel */
 .mac-page{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform} /* a full-page website screenshot that scrolls inside the screen */
 @keyframes mac-fl{50%{transform:translateY(-5px)}}
 @keyframes mac-sh{50%{transform:scale(.96);opacity:.78}}
@@ -377,7 +379,7 @@ const cta = w => w.url
   ? (/^https?:/.test(w.url) ? `<a class="cta" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.cta)}</a>` : `<a class="cta" href="${esc(w.url)}">${esc(w.cta)}</a>`) // pages on this site open in the same tab
   : `<button type="button" class="cta" data-unset="${esc(w.title)} link">${esc(w.cta)}</button>`;
 const art = {
-  web: `<div class="mac" aria-hidden="true"><img class="mac-sh" src="../../shared/work/macbook-shadow.webp" alt="" decoding="async"><div class="mac-fl"><div class="mac-scr"><img class="mac-page" src="../../shared/work/site-epsom-full.jpg" alt="" decoding="async"></div><img src="../../shared/work/macbook.webp" alt="" decoding="async"></div></div>`,
+  web: `<div class="mac" aria-hidden="true"><img class="mac-sh" src="../../shared/work/macbook-shadow.webp" alt="" decoding="async"><div class="mac-fl"><div class="mac-scr"><img class="mac-page" src="../../shared/work/site-epsom-full.jpg" alt="" decoding="async"></div><i class="mac-notch"></i><img src="../../shared/work/macbook.webp" alt="" decoding="async"></div></div>`,
   // Branding: a fan of portfolio slides. The card images are set in shared/content.js (work → brand → images)
   brand: w => {
     const src = s => /^https?:/.test(s) ? esc(s) : '../../' + esc(s);
@@ -543,7 +545,8 @@ function fitScreen(box) {
   const den = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / den, hh = (dx1 * dy3 - dx3 * dy1) / den;
   const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
   const W = 1512, H = 982;
-  scr.style.transform = `matrix3d(${a / W},${d / W},0,${g / W},${b / H},${e / H},0,${hh / H},0,0,1,0,${x0},${y0},0,1)`;
+  const m = `matrix3d(${a / W},${d / W},0,${g / W},${b / H},${e / H},0,${hh / H},0,0,1,0,${x0},${y0},0,1)`;
+  box.querySelectorAll('.mac-scr, .mac-notch').forEach(el => el.style.transform = m);
 }
 const macs = document.querySelectorAll('.mac');
 const ro = new ResizeObserver(es => es.forEach(en => fitScreen(en.target)));
