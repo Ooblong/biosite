@@ -60,5 +60,16 @@ main{padding-top:6px;padding-bottom:80px} /* same 6px gap above the first page a
 <section id="p39"><img src="p39-1024.webp" srcset="p39-1024.webp 1024w, p39-2048.webp 2048w" sizes="(min-width:1200px) 1200px, 100vw" alt="Portfolio page 39" loading="lazy" decoding="async" width="1024" height="576"><a style="left:89.94%;top:3.52%;width:6.81%;height:2.08%" href="#p2" aria-label="Go to page 2"></a></section>
 </main>
 <a class="back" href="../">← Back</a>
+<script>
+// Back: if the visitor came from the bio page, step back in history so they land where they were.
+document.querySelectorAll('a.back').forEach(a => a.addEventListener('click', e => {
+  try {
+    const ref = document.referrer && new URL(document.referrer);
+    if (ref && ref.origin === location.origin && ref.pathname === new URL(a.href).pathname && history.length > 1) {
+      e.preventDefault(); history.back();   // otherwise (page opened directly) it opens the bio page at the top
+    }
+  } catch (_) {}
+}));
+</script>
 </body>
 </html>

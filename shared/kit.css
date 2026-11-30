@@ -222,4 +222,5 @@
 .k-thanks h2{margin:0 0 8px}
 .k-thanks p{margin:0 auto 10px;max-width:30ch}
 .k-thanks .kt-sign{margin:0;font:italic 400 19px/1.2 var(--k-display,Georgia,serif);color:var(--k-fg,#2c271f)}
+.k-thanks.k-thanks p{margin-left:auto;margin-right:auto} /* keep both lines centred even when a site styles its card paragraphs */
 @media (prefers-reduced-motion:reduce){.k-thx-out>:not(.k-thanks){transition:none}.k-thanks,.kt-ring,.kt-tick,.kt-sp{animation:none}.kt-ring,.kt-tick{stroke-dashoffset:0}.kt-sp{opacity:.8}}

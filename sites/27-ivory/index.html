@@ -89,6 +89,12 @@ a{color:inherit}
 .desc{margin:0;color:var(--muted)}
 .get{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:16px;font-weight:700;font-size:16px;color:var(--ivory);background:var(--ink);border:0;border-radius:18px;cursor:pointer;transition:transform .15s ease}
 .get:active{transform:scale(.98)}
+/* Photo Gallery App card: the featured product. Warm ivory to champagne, a luminous hairline edge,
+   and a soft shadow beneath. */
+.card.feat{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;
+ background:linear-gradient(165deg,#fefbf5 0%,#faf3e6 45%,#f2e6d0 100%) padding-box,
+  linear-gradient(140deg,rgba(255,255,255,.95),rgba(220,195,150,.55) 45%,rgba(255,255,255,.9) 75%,rgba(214,186,140,.5)) border-box;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 4px rgba(90,64,32,.04),0 26px 50px -22px rgba(110,80,40,.3)}
 .small{margin:10px 2px 0;font-size:13px;color:var(--muted)}
 .card [data-details]{margin:10px 0 0;padding-left:18px;font-size:14px}
 
@@ -127,7 +133,7 @@ a{color:inherit}
 @keyframes mac-fl{50%{transform:translateY(-5px)}}
 @keyframes mac-sh{50%{transform:scale(.96);opacity:.78}}
 /* veya: three floating Polaroids breaking out of the top-right corner, like the laptop on Web Design */
-.wk.veya{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t pol" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:34px}
+.wk.veya{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t pol" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:12px}
 .wk.veya h3{grid-area:t;align-self:end;padding-bottom:4px}
 .wk.veya p{grid-area:d;margin-top:2px}
 .wk.veya .cta{grid-area:c;justify-content:center;width:100%}
@@ -147,7 +153,7 @@ a{color:inherit}
 @media(max-width:359px){.wk.veya{grid-template-columns:minmax(0,1fr) 170px}.pols{scale:.88;transform-origin:100% 0;translate:-2px -36px}}
 /* art: an open sketchbook floating out of the top-right corner, with a pencil; pages turn on their own.
    Pages are built from thin strips that each bend a little more than the last, so a turning page curls. */
-.wk.art{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t sk" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:34px}
+.wk.art{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t sk" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:12px}
 .wk.art h3{grid-area:t;align-self:end;padding-bottom:4px}
 .wk.art p{grid-area:d;margin-top:2px}
 .wk.art .cta{grid-area:c;justify-content:center;width:100%}
@@ -187,7 +193,7 @@ a{color:inherit}
 @media(max-width:359px){.wk.art{grid-template-columns:minmax(0,1fr) 170px}.skb{scale:.86;transform-origin:100% 0;translate:0 -50px}}
 /* brand: a stack of portfolio slides that fans out into a full circle by itself, holds, folds back and repeats.
    Each card turns about its left edge; the whole fan slides so the stack sits centred at rest. Played by brandFan() below. */
-.wk.brand{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t br" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:34px}
+.wk.brand{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-areas:"t br" "d d" "c c";column-gap:4px;padding-top:18px;overflow:visible;margin-top:12px}
 .wk.brand h3{grid-area:t;align-self:end;padding-bottom:4px}
 .wk.brand p{grid-area:d;margin-top:2px}
 .wk.brand .cta{grid-area:c;justify-content:center;width:100%}
@@ -214,9 +220,22 @@ a{color:inherit}
 .k-get .k-row,.news .k-row{flex-direction:column} /* same stacked layout for the Get updates sign-up */
 .k-get .k-in,.k-get .k-btn,.news .k-in,.news .k-btn{flex:none;width:100%}
 .news .k-chk{display:none} /* no extra "future products and offers" opt-in on the Get updates card */
-.news{margin-top:34px} /* same gap as between the My Creative Work cards */
+.news{margin-top:12px} /* same gap as between the My Creative Work cards */
 .news h2{margin:0 0 6px;font:400 32px/1 "Instrument Serif",serif}
 .news p{margin:0 0 14px;color:var(--muted)}
+/* Get updates: a rich chocolate card, set apart from the ivory cards around it (form and thank-you state alike) */
+.card.news{background:linear-gradient(160deg,#3d342a 0%,#2c271f 55%,#231e18 100%); /* the "Get it free" button brown (#2c271f), with a gentle gradient */border:1px solid rgba(214,182,146,.24);-webkit-backdrop-filter:none;backdrop-filter:none;
+ box-shadow:inset 0 1px 0 rgba(250,242,229,.07),0 2px 4px rgba(45,28,16,.08),0 24px 44px -22px rgba(55,34,18,.5);color:#FAF2E5;
+ --k-fg:#FAF2E5;--k-muted:#DFCCB8;--k-line:#9C806C;--k-field:rgba(250,242,229,.05);--k-accent:#F4EBDD;--k-on:#503629;--k-err:#F3BBA8;--k-ok:#D8E8CC}
+.card.news h2{color:#FAF2E5}
+.card.news p{color:#DFCCB8}
+.news .k-in::placeholder{color:#D5BFA9}
+.news .k-in,.news .k-btn{border-radius:14px}
+.news :focus-visible{outline-color:#F4EBDD}
+.news .kt-ring{stroke:#DFCCB8}
+.news .kt-tick{stroke:#FAF2E5}
+.news .kt-sp{fill:#D8B878}
+.news .kt-sign{color:#FAF2E5}
 
 footer{margin-top:22px;text-align:center;font-size:13px;color:var(--muted)}
 .foot{display:flex;justify-content:center;flex-wrap:wrap;gap:0 18px}
@@ -248,7 +267,7 @@ footer p{margin:4px 0 0}
       <div class="chip glass"><small>Runs on</small><b>Computer</b></div>
     </div>
 
-    <section class="card glass" aria-labelledby="pn">
+    <section class="card glass feat" aria-labelledby="pn">
       <div data-demo="photos" data-max="6"></div>
       <h2 class="pname" id="pn" data-t="product.name"></h2>
       <p class="desc" data-t="product.description"></p>
@@ -490,19 +509,22 @@ function brandFan(root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     cards.forEach((c, k) => c.style.transform = open(k)); root.querySelector('.fan-in').style.transform = 'none'; return;
   }
-  const T = 7600, SPRING = 'cubic-bezier(.2,1.18,.35,1)', BACK = 'cubic-bezier(.6,0,.3,1)';
+  // timing in ms: rest as one card (split before and after the loop point), open, hold open, fold back
+  const REST = 700, OPEN = 1980, HOLD = 1980, FOLD = 1520, T = REST + OPEN + HOLD + FOLD;
+  const t1 = (REST * .65) / T, t2 = t1 + OPEN / T, t3 = t2 + HOLD / T, t4 = t3 + FOLD / T;   // t1: starts opening … t4: folded again
+  const SPRING = 'cubic-bezier(.2,1.18,.35,1)', BACK = 'cubic-bezier(.6,0,.3,1)';
   const anims = cards.map((c, k) => c.animate([
     { offset: 0, transform: rest(k) },
-    { offset: .16, transform: rest(k), easing: SPRING },
-    { offset: .42, transform: open(k) },
-    { offset: .68, transform: open(k), easing: BACK },
-    { offset: .88, transform: rest(k) },
+    { offset: t1, transform: rest(k), easing: SPRING },
+    { offset: t2, transform: open(k) },
+    { offset: t3, transform: open(k), easing: BACK },
+    { offset: t4, transform: rest(k) },
     { offset: 1, transform: rest(k) }
   ], { duration: T, iterations: Infinity }));
   const slide = root.querySelector('.fan-in'), off = `translateX(${-cw / 2}px)`;
   anims.push(slide.animate([
-    { offset: 0, transform: off }, { offset: .16, transform: off, easing: SPRING }, { offset: .42, transform: 'none' },
-    { offset: .68, transform: 'none', easing: BACK }, { offset: .88, transform: off }, { offset: 1, transform: off }
+    { offset: 0, transform: off }, { offset: t1, transform: off, easing: SPRING }, { offset: t2, transform: 'none' },
+    { offset: t3, transform: 'none', easing: BACK }, { offset: t4, transform: off }, { offset: 1, transform: off }
   ], { duration: T, iterations: Infinity }));
   new IntersectionObserver(([e]) => anims.forEach(a => e.isIntersecting ? a.play() : a.pause())).observe(root);
 }
@@ -553,6 +575,20 @@ macs.forEach(m => { fitScreen(m); ro.observe(m); });
 const live = S.links.filter(l => l.url && l.action !== 'get');
 $('#links').innerHTML = live.map(l => link(l, `<b>${esc(l.label)}</b><small>${esc(l.note)}</small>`, 'glass')).join('');
 $('#more').hidden = !live.length;
+// Coming back from a card's page (Back button, or the browser's back): return to the same spot, not the top.
+(() => {
+  const KEY = 'bio-scroll:' + location.pathname;
+  addEventListener('pagehide', () => { try { sessionStorage.setItem(KEY, String(scrollY)); } catch (_) {} });
+  let y = null;
+  try {
+    const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    if (nav === 'back_forward') y = parseFloat(sessionStorage.getItem(KEY));
+  } catch (_) {}
+  if (!(y > 0)) return;
+  const go = () => scrollTo({ top: y, behavior: 'instant' });
+  go(); requestAnimationFrame(go);
+  addEventListener('load', go, { once: true });   // again once images have settled the page height
+})();
 </script>
 </body>
 </html>

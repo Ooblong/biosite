@@ -17,11 +17,11 @@ html{background:#efe8db linear-gradient(180deg,#f6f2ea 0%,#efe8db 45%,#e4d9c6 10
 body{margin:0;min-height:100dvh;color:var(--ink);font:500 15px/1.45 Manrope,system-ui,sans-serif}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.wrap{max-width:460px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
-.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;text-decoration:none;color:var(--muted)}
-.back:before{content:"←"}
-.back:hover{color:var(--ink)}
-h1{margin:14px 0 6px;font:400 clamp(44px,13vw,58px)/.95 "Instrument Serif",serif;letter-spacing:-.01em}
+.wrap{max-width:460px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))} /* room at the bottom so the Back pill never covers the last card */
+/* floating Back pill, same as the portfolio page: stays at the bottom of the screen while scrolling */
+.back{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:10;transform:translateX(-50%);padding:12px 26px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#1d1d1f;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.16);transition:transform .15s ease}
+.back:active{transform:translateX(-50%) scale(.97)}
+h1{margin:22px 0 6px;font:400 clamp(44px,13vw,58px)/.95 "Instrument Serif",serif;letter-spacing:-.01em}
 .lede{margin:0 0 10px;max-width:34ch;color:var(--muted)}
 /* who the websites are for, as glass bubbles */
 .tags{display:flex;gap:8px;margin:0 0 24px;padding:0;list-style:none} /* bubbles stretch to fill the row: edges line up with the cards, small equal gaps */
@@ -57,7 +57,6 @@ footer a{font-weight:600;color:var(--ink);text-decoration:none}
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="./">Sairah González</a>
   <h1 class="rise">Websites I've built</h1>
   <p class="lede rise" style="--d:80ms">Custom websites for</p>
   <ul class="tags rise" style="--d:120ms" aria-label="Who these websites are for">
@@ -68,8 +67,8 @@ footer a{font-weight:600;color:var(--ink);text-decoration:none}
     <h2 class="sub">Other websites I've built</h2>
     <div id="others"></div>
   </section>
-  <footer><a href="./">← Back</a></footer>
 </main>
+<a class="back" href="./">← Back</a>
 <script src="../../shared/content.js"></script>
 <script>
 const S = window.SITE, esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -121,6 +120,17 @@ if (!still) document.querySelectorAll('.view:not(.vid)').forEach(view => {
   };
   requestAnimationFrame(tick);
 });
+</script>
+<script>
+// Back: if the visitor came from the bio page, step back in history so they land where they were.
+document.querySelectorAll('a.back').forEach(a => a.addEventListener('click', e => {
+  try {
+    const ref = document.referrer && new URL(document.referrer);
+    if (ref && ref.origin === location.origin && ref.pathname === new URL(a.href).pathname && history.length > 1) {
+      e.preventDefault(); history.back();   // otherwise (page opened directly) it opens the bio page at the top
+    }
+  } catch (_) {}
+}));
 </script>
 </body>
 </html>
