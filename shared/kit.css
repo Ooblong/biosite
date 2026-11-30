@@ -26,8 +26,18 @@
 
 .k-dlg{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:26px 22px 22px;color:var(--k-fg,#111);background:var(--k-bg,#fff);border:var(--k-dlg-b,0);border-radius:var(--k-dlg-r,16px);font-family:var(--k-font,system-ui,sans-serif);box-shadow:0 24px 80px rgba(0,0,0,.45);overflow:auto}
 .k-dlg::backdrop{background:rgba(0,0,0,.6)}
-.k-dlg[open]{animation:k-in .28s cubic-bezier(.2,.8,.2,1)}
-@keyframes k-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+/* opening: the backdrop fades in, the pop-up glides up and settles, its contents rise in one after another */
+.k-dlg[open]{animation:k-in .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes k-in{from{opacity:0;transform:translateY(36px) scale(.94)}}
+.k-dlg[open]::backdrop{animation:k-fade .45s ease both}
+@keyframes k-fade{from{opacity:0}}
+.k-dlg[open]>:not(.k-x):not(.k-yay){animation:k-rise .65s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 45ms + 90ms)}
+@keyframes k-rise{from{opacity:0;transform:translateY(12px)}}
+/* closing: it eases down and fades, the backdrop lifts */
+.k-dlg.k-closing{animation:k-out .23s cubic-bezier(.4,0,1,1) both}
+.k-dlg.k-closing::backdrop{animation:k-fade-out .23s ease both}
+@keyframes k-out{to{opacity:0;transform:translateY(20px) scale(.97)}}
+@keyframes k-fade-out{to{opacity:0}}
 .k-dlg h2{margin:4px 0 8px;font-family:var(--k-display,inherit);font-size:28px;line-height:1.1;font-weight:var(--k-display-w,400);font-synthesis:none} /* display fonts often have one weight; no fake bold */
 .k-dlg p{margin:0 0 14px;line-height:1.45}
 .k-dlg .k-msg{margin:0}
@@ -158,7 +168,7 @@
 .pg-meta{display:flex;justify-content:space-between;gap:8px}
 .pg-meta span{color:var(--pg-mut);white-space:nowrap}
 .pg-close{min-height:38px;font:inherit;font-weight:600;color:var(--pg-on);background:var(--pg-acc);border:0;border-radius:7px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.k-dlg[open]{animation:none}.k-btn,.k-toast{transition:none}}
+@media (prefers-reduced-motion:reduce){.k-dlg[open],.k-dlg[open]::backdrop,.k-dlg[open]>*,.k-dlg.k-closing{animation:none}.k-btn,.k-toast{transition:none}}
 
 /* ── "Get it free" pop-up as a mini landing page ──────────────────────────
    badge → orbiting photos → headline → description → desktop note → form → privacy → details */

@@ -346,8 +346,23 @@
     // Opening focuses the pop-up itself, not the × button (which made phones draw a box around it).
     // Keyboard users still reach the × with Tab and see a ring there.
     d.tabIndex = -1;
-    const show = d.showModal.bind(d);
-    d.showModal = () => { show(); d.focus({ preventScroll: true }); };
+    const show = d.showModal.bind(d), shut = d.close.bind(d);
+    // Opening: the pop-up glides up and its contents rise in one after another (--i sets each one's turn)
+    d.showModal = () => {
+      [...d.children].forEach((c, i) => c.style.setProperty('--i', i));
+      d.classList.remove('k-closing');
+      show(); d.focus({ preventScroll: true });
+    };
+    // Closing: it eases away first, then closes (×, tapping outside, Esc and "Done" all come through here)
+    let closing = 0;
+    d.close = () => {
+      if (!d.open) return;
+      if (reduced) return shut();
+      if (closing) return;
+      d.classList.add('k-closing');
+      closing = setTimeout(() => { closing = 0; d.classList.remove('k-closing'); shut(); }, 230);
+    };
+    d.addEventListener('cancel', e => { e.preventDefault(); d.close(); });
     $('.k-x', d).onclick = () => d.close();
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
     return d;
