@@ -143,52 +143,67 @@
     });
   }
 
-  /* ── download success: "Congratulations, Name!" + emoji confetti ── */
+  /* ── download success: "A little gift for you." ─────────────────────────
+     An ivory envelope opens, a Polaroid rises out, gold sparkles twinkle and champagne confetti falls. */
   // "sarah  o'neil" → "Sarah O'neil"; kept short and plain
   function cleanName(v) {
     const s = String(v || '').replace(/[<>"{}\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
     return s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : '';
   }
+  const ICON_MAIL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3.8 7 8.2 6 8.2-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const ICON_SCREEN = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 20h7M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  // An editorial ivory envelope, built like a studio photograph: a heavy ivory pocket with fine grain,
+  // faint side folds, an embossed wordmark and a visible paper edge, a square-shouldered flap, and a
+  // photograph inside. Seen at a slight angle. The flap opens smoothly and the photo slides gently up.
+  function envelope() {
+    const pic = PHOTOS[2] || PHOTOS[0];
+    return `<div class="gift" aria-hidden="true"><div class="gift-float">
+        <div class="env-shadow"></div>
+        <div class="env-in"><div class="env">
+          <div class="env-cast"></div>
+          <div class="env-back"></div>
+          <div class="env-flap"><div class="flap-face in"></div><div class="flap-face out"></div></div>
+          <figure class="env-photo"><img src="https://images.unsplash.com/photo-${pic[0]}?w=320&q=78&auto=format&fit=crop" alt="" decoding="async"></figure>
+          <div class="env-front"><span class="emb"><small>Photo</small><b>Gallery</b><small>App</small></span></div>
+        </div></div>
+      </div></div>`;
+  }
   function celebrate(el, { name, email, already, subscribeFailed }) {
     const host = el.closest('.k-dlg') || el;           // in the pop-up: the whole pop-up turns over
     const app = esc(S.product && S.product.name || 'the app');
-    const hi = name ? `, ${esc(name)}` : '';
+    const C = (S.download && S.download.success) || {};
+    const who = name ? esc(name) : '';
+    const subtitle = esc(C.subtitle || 'Your app is on its way, {name}!')
+      .replace(who ? '{name}' : /,?\s*\{name\}/, () => who);    // a function, so a "$" in a name stays as typed
+    const steps = (C.steps || []).map(([t, d], i) => `<li><span class="gs-ic">${i ? ICON_SCREEN : ICON_MAIL}</span><span><b>${esc(t)}</b>${esc(d).split('\n').join('<br>')}</span></li>`).join('');   // \n in the text = a line break
     const box = document.createElement('div');
-    box.className = 'k-yay';
+    box.className = 'k-yay' + (already ? ' is-back' : '');
     box.setAttribute('role', 'status');
-    box.innerHTML = already
-      ? `<div class="k-yay-badge" aria-hidden="true">👋</div>
-         <h2>Welcome back${hi}!</h2>
-         <p>You already have the ${app}. Look for the email <b>“Your ${app} is ready”</b> in <b>${esc(email)}</b>.</p>
-         <p class="k-yay-tip">Can’t find it? Check your junk or spam folder.</p>
-         <button type="button" class="k-btn k-wide" data-yay-done>Done</button>`
-      : `<div class="k-yay-badge" aria-hidden="true">🎉</div>
-         <h2>Congratulations${hi}!</h2>
-         <p>Your ${app} is on its way to <b>${esc(email)}</b>.</p>
-         <ol class="k-yay-steps">
-           <li>Open the email and tap <b>Open ${app}</b>.</li>
-           <li>It runs on a computer, in <b>Chrome</b> or <b>Edge</b>.</li>
-         </ol>
-         <p class="k-yay-tip">Not there in a minute? Check your junk or spam folder.</p>
-         ${subscribeFailed ? '<p class="k-yay-tip">The newsletter sign-up didn’t go through, but your app is on its way.</p>' : ''}
-         ${reduced ? '' : '<button type="button" class="k-yay-party" data-yay-party>🎉 Click to celebrate!</button>'}
-         <button type="button" class="k-btn k-wide" data-yay-done>Done</button>`;
+    box.innerHTML = `${envelope()}
+      <h2>${already ? `Welcome back${who ? ', ' + who : ''}.` : esc(C.title || 'A little gift for you.')}</h2>
+      <p class="gs-sub">${already ? `You already have the ${app}. Look for the email “Your ${app} is ready”.` : subtitle}</p>
+      <p class="gs-mail">${esc(email)}</p>
+      ${already ? '' : `<ul class="gs-steps">${steps}</ul>`}
+      <p class="gs-help">${esc(C.helper || 'Can’t find the email? Check your spam or junk folder.')}</p>
+      ${subscribeFailed ? '<p class="gs-help">The newsletter sign-up didn’t go through, but your app is on its way.</p>' : ''}
+      ${already || reduced ? '' : `<button type="button" class="k-yay-party" data-yay-party>🎉 ${esc(C.celebrate || 'Click to celebrate!')}</button>`}
+      <button type="button" class="k-btn k-wide" data-yay-done>${esc(C.done || 'Done')}</button>`;
     host.classList.add('k-done');
     host.append(box);
     host.scrollTop = 0;
     const reset = () => { box.remove(); host.classList.remove('k-done'); };
     $('[data-yay-done]', box).onclick = () => { host.tagName === 'DIALOG' ? host.close() : reset(); };
     const party = $('[data-yay-party]', box);
-    if (party) party.onclick = () => confetti();                      // as many times as they like
+    if (party) party.onclick = () => confetti();          // as many times as they like
     if (host.tagName === 'DIALOG') host.addEventListener('close', reset, { once: true });   // fresh form next time
-    if (!already) confetti();
+    if (!already) setTimeout(confetti, 1500);             // as the photo slides out
   }
 
-  // Emoji confetti bursting in from both sides of the screen. Real emoji characters, so iPhones and Macs
-  // show Apple's own emoji. Shown in a popover so it sits above the open pop-up (both live in the top layer).
+  // Champagne confetti: small paper pieces in champagne, gold and ivory that flutter as they fall from
+  // both sides. Shown in a popover so it sits above the open pop-up (both live in the top layer).
   function confetti() {
-    if (reduced || document.querySelectorAll('.k-confetti').length >= 4) return;   // a few bursts at once is plenty
-    const EMOJI = ['🎉', '🥳', '🎊', '✨', '📸', '🎉', '🎊'];
+    if (reduced || document.querySelectorAll('.k-confetti').length >= 3) return;   // a few bursts at once is plenty
+    const COLOURS = ['#efe2c6', '#e2cc9c', '#d4b47a', '#c29a55', '#f7efe0', '#b98d48', '#e8d6ae'];
     const layer = document.createElement('div');
     layer.className = 'k-confetti';
     layer.setAttribute('aria-hidden', 'true');
@@ -199,19 +214,21 @@
     const W = innerWidth, H = innerHeight, small = W < 600, bits = [];
     const burst = (count, delay) => {
       for (let i = 0; i < count; i++) {
-        const left = i % 2 === 0, s = document.createElement('span');
-        s.textContent = EMOJI[(Math.random() * EMOJI.length) | 0];
-        s.style.fontSize = (small ? 20 : 24) + Math.random() * (small ? 16 : 22) + 'px';
+        const left = i % 2 === 0, s = document.createElement('span'), round = Math.random() < 0.28;
+        const w = round ? 5 + Math.random() * 3 : 5 + Math.random() * 4, h = round ? w : w * (1.5 + Math.random() * 0.8);
+        s.style.cssText = `width:${w}px;height:${h}px;background:${COLOURS[(Math.random() * COLOURS.length) | 0]};border-radius:${round ? '50%' : '1px'}`;
         layer.append(s);
-        const speed = (small ? 0.75 : 1) * (11 + Math.random() * 9);
-        const angle = (-55 - Math.random() * 25) * Math.PI / 180;          // up and inward, from each side
-        bits.push({ s, delay, x: left ? -30 : W + 30, y: H * (0.62 + Math.random() * 0.22),
+        const speed = (small ? 0.92 : 1) * (14 + Math.random() * 9);        // fast enough to reach the top of the screen
+        const angle = (-58 - Math.random() * 24) * Math.PI / 180;          // steeply up and inward, from each side
+        bits.push({ s, delay, x: left ? -12 : W + 12, y: H * (0.72 + Math.random() * 0.2),
           vx: Math.cos(angle) * speed * (left ? 1 : -1), vy: Math.sin(angle) * speed,
-          r: Math.random() * 360, vr: (Math.random() - .5) * 14, life: 2300 + Math.random() * 900 });
+          r: Math.random() * 360, vr: (Math.random() - .5) * 9, f: Math.random() * 6, vf: 0.12 + Math.random() * 0.12,
+          life: 3800 + Math.random() * 1000 });
       }
     };
-    burst(small ? 34 : 50, 0);
-    burst(small ? 18 : 26, 320);
+    burst(small ? 80 : 120, 0);
+    burst(small ? 44 : 64, 220);
+    burst(small ? 26 : 40, 480);
     let t0 = 0, last = 0;
     const tick = now => {
       if (!t0) t0 = last = now;
@@ -222,11 +239,13 @@
         if (t < 0) { alive++; continue; }
         if (t > b.life) { b.s.style.opacity = 0; continue; }
         alive++;
-        const air = Math.pow(0.992, k);
-        b.vy += 0.32 * k; b.vx *= air; b.vy *= air;                         // gravity and a little air
-        b.x += b.vx * k; b.y += b.vy * k; b.r += b.vr * k;
-        b.s.style.transform = `translate3d(${b.x}px,${b.y}px,0) rotate(${b.r}deg)`;
-        b.s.style.opacity = t > b.life - 500 ? (b.life - t) / 500 : 1;
+        const air = Math.pow(0.985, k);
+        b.vy += 0.2 * k; b.vx *= air; b.vy *= air;                         // light paper: gentle gravity, more air
+        if (b.vy > 2.6) b.vy = 2.6;                                         // drifts down rather than drops
+        b.f += b.vf * k;
+        b.x += (b.vx + Math.sin(b.f) * 0.6) * k; b.y += b.vy * k; b.r += b.vr * k;
+        b.s.style.transform = `translate3d(${b.x}px,${b.y}px,0) rotate(${b.r}deg) scaleY(${Math.cos(b.f).toFixed(3)})`;   // flutter
+        b.s.style.opacity = t > b.life - 700 ? (b.life - t) / 700 : 1;
       }
       if (alive) requestAnimationFrame(tick);
       else { if (pop) layer.hidePopover(); layer.remove(); }

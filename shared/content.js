@@ -134,7 +134,18 @@ window.SITE = {
       "Reads your photos straight from your computer or hard drive. Nothing is copied or uploaded.",
       "Arrives by email: tap the button in the email to open it."
     ],
-    optIn: "Also add me to the newsletter (optional)"
+    optIn: "Also add me to the newsletter (optional)",
+    // The "gift" screen shown after someone signs up. {name} becomes their first name.
+    success: {
+      title: "A little gift for you.",
+      subtitle: "Your Photo Gallery App is on its way, {name}!",
+      steps: [                                   // \n = where the line breaks
+        ["Check your inbox", "Open your email and select\nOpen Photo Gallery App."],
+        ["Enjoy your gallery", "Open it on your computer\nusing Chrome or Edge."]
+      ],
+      helper: "Can't find the email? Check your spam or junk folder.",
+      done: "Done"
+    }
   },
 
   footer: {

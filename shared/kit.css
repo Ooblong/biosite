@@ -49,28 +49,79 @@
 @media (prefers-reduced-motion:reduce){.k-shine{animation:none;background-position:50% 0}}
 .k-prev{width:min(560px,calc(100vw - 24px));padding:48px 14px 14px}
 
-/* Download success: the pop-up wipes over to "Congratulations, Name!" */
+/* Download success, "A little gift for you.": the pop-up wipes over to an ivory envelope that opens,
+   a Polaroid rises out, gold sparkles twinkle, then it floats gently. */
 .k-done>:not(.k-yay):not(.k-x){display:none}
+/* the card starts lower than the envelope, so the open flap and Polaroid pop out over its top edge */
+.k-dlg.k-done{--gift-top:126px;background:transparent;box-shadow:none;border:0}
+.k-done .k-yay{position:relative;isolation:isolate}
+.k-done .k-yay:before{content:"";position:absolute;z-index:-1;left:-22px;right:-22px;top:var(--gift-top);bottom:-18px;background:var(--k-bg,#fff);border-radius:var(--k-dlg-r,16px)}
+.k-done>.k-x{top:calc(22px + var(--gift-top) + 6px);z-index:2} /* above the card */
 .k-yay{text-align:center;animation:k-wipe .62s cubic-bezier(.2,.8,.2,1) both}
-@keyframes k-wipe{from{clip-path:circle(0% at 50% 18%);opacity:.4}to{clip-path:circle(150% at 50% 18%);opacity:1}}
-.k-yay-badge{margin:4px auto 10px;font-size:52px;line-height:1;animation:k-pop .7s .15s cubic-bezier(.3,1.6,.5,1) both} /* the emoji on its own, no circle */
-@keyframes k-pop{from{transform:scale(.2) rotate(-25deg);opacity:0}}
-.k-yay h2{margin:0 0 10px!important;font-size:34px!important;line-height:1.05}
-.k-yay p{margin:0 auto 12px!important;max-width:34ch}
-.k-yay-steps{margin:4px auto 14px;padding:12px 14px 12px 34px;max-width:34ch;text-align:left;font-size:14.5px;line-height:1.45;
- background:var(--k-field,rgba(0,0,0,.04));border:1px solid var(--k-line,rgba(0,0,0,.1));border-radius:var(--k-r,10px)}
-.k-yay-steps li+li{margin-top:4px}
-.k-yay-tip{font-size:13px;color:var(--k-muted,#666)}
-.k-yay-party{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;margin:2px auto 0;padding:0 16px;font:inherit;font-size:14px;font-weight:600;
+@keyframes k-wipe{from{clip-path:circle(0% at 50% 22%);opacity:.4}to{clip-path:circle(150% at 50% 22%);opacity:1}}
+
+.gift{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .29 0 0 0 0 .19 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+ position:relative;width:240px;height:222px;margin:0 auto 4px} /* tall enough for the photo once it slides out */
+.gift-float{position:absolute;inset:0;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;animation:g-float 6.5s 2.8s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes g-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}} /* its own layer, so it glides between pixels instead of stepping */
+.env-shadow{position:absolute;left:50%;bottom:8px;width:204px;height:22px;margin-left:-102px;border-radius:50%;background:rgba(58,43,26,.3);filter:blur(12px);
+ will-change:transform,opacity;animation:g-in .7s cubic-bezier(.22,1,.36,1) both,g-shadow 6.5s 2.8s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes g-shadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.94);opacity:.8}}
+/* the envelope sits at a slight angle, as if photographed on a table */
+.env-in{position:absolute;left:50%;bottom:24px;width:176px;height:118px;margin-left:-88px;perspective:900px;animation:g-in .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes g-in{from{opacity:0;transform:translateY(16px)}}
+.env{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(14deg) rotateZ(-3deg)}
+.env-cast{position:absolute;left:8px;right:-8px;top:16px;bottom:-14px;border-radius:8px;background:rgba(52,38,20,.32);filter:blur(11px);transform:translateZ(-7px)}
+/* layers, back to front: paper edge, photograph, folded front. The flap swaps from in front to behind as it opens. */
+.env-back{position:absolute;inset:-.6px -.8px -1.6px -.6px;border-radius:3px;background:linear-gradient(180deg,#d8cdb9,#cdbfa6);transform:translateZ(-3px)}
+.env-photo{position:absolute;left:23px;right:23px;top:32px;height:76px;margin:0;padding:3px;box-sizing:border-box;border-radius:2px;background:#f4efe6;
+ box-shadow:0 1px 2px rgba(50,38,22,.18),0 6px 14px -8px rgba(50,38,22,.4);transform:translateZ(-1.5px);animation:g-photo 1.3s 1.2s cubic-bezier(.22,1,.36,1) both}
+.env-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1px;background:#cfc7b8;filter:grayscale(1) sepia(.5) saturate(1.1) contrast(1.12) brightness(.78)} /* black-and-white with a warm brown (sepia) tint */
+@keyframes g-photo{to{transform:translateZ(-1.5px) translateY(-84px)}}
+.env-front{position:absolute;inset:0;border-radius:3px;overflow:hidden;transform:translateZ(0);
+ background:
+  linear-gradient(112deg,transparent 30%,rgba(255,255,255,.24) 41%,transparent 55%),
+  linear-gradient(to bottom right,transparent calc(50% - .6px),rgba(110,88,58,.16) 50%,transparent calc(50% + .6px)) left top/13% 100% no-repeat,
+  linear-gradient(to bottom left,transparent calc(50% - .6px),rgba(110,88,58,.16) 50%,transparent calc(50% + .6px)) right top/13% 100% no-repeat,
+  var(--grain),
+  linear-gradient(180deg,#f0ebe1,#e6dfd1);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(110,90,60,.16)}
+/* embossed wordmark: paper-coloured letters lifted by light and shade; tiny gold lines above and below */
+.emb{position:absolute;left:0;right:0;top:58%;display:grid;justify-items:center;gap:3px;transform:translateY(-50%);color:#e9e2d5;text-shadow:0 1px 0 rgba(255,255,255,.85),0 -.6px 0 rgba(105,84,55,.3)}
+.emb b{font:400 24px/1 var(--k-display,Georgia,serif);letter-spacing:.03em;text-transform:uppercase}
+.emb small{font:600 5.5px/1 var(--k-font,system-ui,sans-serif);letter-spacing:.34em;text-transform:uppercase;color:#c4ab7c;text-shadow:none;padding-left:.34em}
+/* the flap: square shoulders with soft corners; ivory outside, slightly deeper inside */
+.env-flap{position:absolute;left:0;right:0;bottom:100%;height:66px;transform-origin:50% 100%;transform-style:preserve-3d;
+ transform:translateZ(1px) rotateX(-180deg);animation:g-flap 1.15s .75s cubic-bezier(.65,0,.35,1) both}
+@keyframes g-flap{from{transform:translateZ(1px) rotateX(-180deg)}to{transform:translateZ(-4px) rotateX(0deg)}}
+.flap-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;clip-path:path('M0 66L7 9Q8.5 1 17 1L159 1Q167.5 1 169 9L176 66Z')}
+.flap-face.in{background:linear-gradient(0deg,rgba(90,70,40,.12),transparent 30%),var(--grain),linear-gradient(180deg,#ebe4d7,#e2d9c8)}
+.flap-face.out{transform:rotateX(180deg);background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.2) 46%,transparent 60%),linear-gradient(180deg,rgba(90,70,40,.1),transparent 18%),var(--grain),linear-gradient(0deg,#f1ece2,#e9e2d4)}
+
+.k-dlg .k-yay h2{margin:4px 0 8px;font-size:32px;line-height:1.05}
+.k-dlg .gs-sub{margin:0 auto 10px;max-width:30ch;font-size:15.5px;line-height:1.45;color:var(--k-fg,#111);text-wrap:balance}
+.k-dlg .gs-mail{display:inline-block;max-width:100%;margin:0 auto 18px;padding:6px 13px;box-sizing:border-box;font-size:13.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;
+ color:var(--k-fg,#111);background:var(--k-field,rgba(0,0,0,.04));border:1px solid var(--k-line,rgba(0,0,0,.12));border-radius:999px}
+.gs-steps{display:grid;gap:14px;margin:0 auto 16px;padding:0;max-width:300px;list-style:none;text-align:left}
+.gs-steps li{display:flex;gap:12px;align-items:flex-start}
+.gs-ic{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--k-fg,#111);border:1px solid var(--k-line,rgba(0,0,0,.14))}
+.gs-steps li>span:last-child{padding-top:1px;font-size:13.5px;line-height:1.42;color:var(--k-muted,#666)}
+.gs-steps b{display:block;margin-bottom:1px;font-size:14.5px;font-weight:700;color:var(--k-fg,#111)}
+.k-dlg .gs-help{margin:0 auto 4px;max-width:32ch;font-size:12.5px;line-height:1.45;color:var(--k-muted,#666)}
+.k-yay .k-wide{margin-top:14px}
+.k-yay-party{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;margin:12px auto 0;padding:0 16px;font:inherit;font-size:14px;font-weight:600;
  color:var(--k-fg,#111);background:var(--k-field,rgba(0,0,0,.04));border:1px solid var(--k-line,rgba(0,0,0,.12));border-radius:999px;cursor:pointer;
  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .15s cubic-bezier(.3,1.6,.5,1)}
 .k-yay-party:active{transform:scale(.94)}
 @media (hover:hover){.k-yay-party:hover{transform:translateY(-1px)}}
+@media (max-width:360px){.gift{height:206px;transform:scale(.9);transform-origin:50% 100%;margin-top:-10px}.k-dlg .k-yay h2{font-size:29px}}
+
+/* champagne paper confetti (pieces are drawn by confetti() in kit.js) */
 .k-confetti{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;pointer-events:none;z-index:2147483647}
 .k-confetti:popover-open{display:block}
-.k-confetti span{position:absolute;left:0;top:0;line-height:1;will-change:transform,opacity;user-select:none;
- font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-@media (prefers-reduced-motion:reduce){.k-yay,.k-yay-badge{animation:none}}
+.k-confetti span{position:absolute;left:0;top:0;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.k-yay,.gift-float,.env-in,.env-shadow{animation:none}
+ .env-flap{animation:none;transform:translateZ(-4px) rotateX(0deg)}.env-photo{animation:none;transform:translateZ(-1.5px) translateY(-84px)}}
 
 /* Product preview. Sites restyle through --pg-* variables */
 .pg{--pg-bg:#fff;--pg-fg:#1b1b1f;--pg-mut:#6c6c75;--pg-line:#dedee4;--pg-acc:#2d5bff;--pg-on:#fff;--pg-r:10px;--pg-tile-r:6px;position:relative;display:block;color:var(--pg-fg);background:var(--pg-bg);border:1px solid var(--pg-line);border-radius:var(--pg-r);overflow:hidden;font:13px/1.3 var(--pg-font,system-ui,-apple-system,"Segoe UI",sans-serif);text-align:left}
