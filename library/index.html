@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <!--
   Photo Gallery App — a private photo & video viewer.
+  © 2026 Sairah Gonzalez. All rights reserved. Free for personal use. You may not copy, modify, resell or
+  redistribute this app (or present it as your own) without written permission.
   One file. No install, no account, nothing uploaded. Open it in Chrome or Edge (desktop).
 
   Settings you may want to change are in the code section near the bottom of this file
@@ -346,6 +348,7 @@
   }
   #picker button:hover { background: var(--white); transform: scale(1.03); }
   #picker .credit { margin-top: 56px; font-size: 12.5px; color: var(--ink-500); }
+  #picker .copyright { margin-top: 6px; font-size: 11.5px; color: var(--ink-500); opacity: 0.8; }
   #picker .credit a { color: var(--ink-400); text-decoration: none; transition: color 200ms var(--ease); }
   #picker .credit a:hover { color: var(--paper); }
   #picker .pick-error {
@@ -681,6 +684,7 @@
     <p>This library reads your drive directly using a feature only <b>Chrome</b> and <b>Edge</b> (desktop) currently support.</p>
   </div>
   <div class="credit">Built by Sairah Gonzalez · <a href="https://www.instagram.com/saisai.gonzalez/" target="_blank" rel="noopener noreferrer">@saisai.gonzalez</a></div>
+  <div class="copyright">© 2026 Sairah Gonzalez. All rights reserved.</div>
 </div>
 
 <div id="formatNote" role="note">
@@ -722,7 +726,7 @@
 //    • makes small cached thumbnails instead of decoding full-size photos every time
 // ============================================================================================
 // ============================== SETTINGS ==============================
-const APP_VERSION = "1.4";
+const APP_VERSION = "1.4.1";
 const DELETE_ENABLED = false;   // false = view-only (safest). true = shows "Delete from drive" and multi-select
                                 // delete. Deleting is PERMANENT — it skips the Recycle Bin. Back up first.
 const NEWEST_FIRST = true;      // newest months at the top (false = oldest first)

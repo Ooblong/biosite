@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy policy</title>
+<title>Privacy, terms & credits</title>
 <link rel="icon" href="shared/icon.svg">
 <style>
 body{margin:0;background:#fafafa;color:#1a1a1a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -12,15 +12,16 @@ h1{font-size:34px;line-height:1.1;margin:0 0 6px}
 h2{font-size:20px;margin:30px 0 6px}
 .draft{padding:12px 14px;margin:18px 0 26px;background:#fff6db;border:1px solid #f0d27a;border-radius:10px;font-size:14.5px}
 a{color:#1a4fd6}
+.short{padding:12px 14px;background:#fff;border:1px solid #e6e6e6;border-radius:10px}
 .back{display:inline-flex;min-height:44px;align-items:center}
 </style>
 </head>
 <body>
 <main>
 <a class="back" href="javascript:history.back()">← Back</a>
-<h1>Privacy policy</h1>
+<h1>Privacy, terms &amp; credits</h1>
 <p>For the link-in-bio site of <span data-t="person.name"></span>.</p>
-<p class="draft"><b>Draft.</b> This is a plain starting point written to match how these sites actually work. Have it reviewed for your country before you publish, and fill in your contact email in <code>shared/content.js</code>.</p>
+<!-- Note for Sairah (not shown to visitors): <b>Draft.</b> This is a plain starting point written to match how these sites actually work. Have it reviewed for your country before you publish, and fill in your contact email in shared/content.js. -->
 
 <h2>What is collected</h2>
 <p>Only what you type into a form: your email address, and whether you ticked the optional newsletter or marketing boxes. Nothing else is asked for. The sites do not use advertising or tracking cookies.</p>
@@ -31,7 +32,8 @@ a{color:#1a4fd6}
 <h2>Who handles it</h2>
 <p>Emails are sent and the mailing list is stored by an email service provider (Kit) on behalf of <span data-t="person.name"></span>. Your email is not sold or shared with anyone else.</p>
 
-<h2>The Photo Gallery App</h2>
+<h2 id="app">The Photo Gallery App</h2>
+<p class="short"><b>In short:</b> the app reads the photos on your own computer, inside your browser. Nothing is uploaded or stored on any server. Your email is only used to send your access link and, if you choose, occasional updates (through Kit).</p>
 <p>The app runs in your own browser, on your own computer. Your photos and videos are read straight from your computer or drive and are never uploaded, not to me and not to anyone else. Stars, thumbnails and text-scan results are saved only in that browser on that computer, and you can remove them by clearing the site's data in your browser.</p>
 <p>To work, the app loads its font from Google Fonts, and its photo-conversion (HEIC) and text-scan tools from jsDelivr, a public service that hosts code. Like any website, these services can see your IP address when your browser fetches those files. Your photos are not sent to them.</p>
 
@@ -41,13 +43,16 @@ a{color:#1a4fd6}
 <h2>Your choices</h2>
 <p>Newsletter emails include a way to unsubscribe. You can also ask for your email to be removed at any time using the contact details below.</p>
 
+<h2 id="terms">Terms of use: Photo Gallery App</h2>
+<p>The Photo Gallery App is free for personal use. You may not copy, modify, resell or redistribute it (or present it as your own) without written permission.</p>
+
 <h2 id="credits">Credits</h2>
 <p>The Photo Gallery App uses:</p>
 <ul>
 <li>City and place data from <a href="https://www.geonames.org" rel="noopener">GeoNames</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-<li>libheif-js for HEIC photo conversion, LGPL-3.0, loaded from the jsDelivr CDN</li>
-<li>Tesseract.js for text scanning, Apache License 2.0</li>
-<li>The Inter font, SIL Open Font License 1.1</li>
+<li><a href="https://github.com/catdad-experiments/libheif-js" rel="noopener">libheif-js</a> for HEIC photo conversion, licensed under <a href="https://www.gnu.org/licenses/lgpl-3.0.html" rel="noopener">LGPL-3.0</a> (loaded unchanged from the jsDelivr CDN)</li>
+<li>The <a href="https://rsms.me/inter/" rel="noopener">Inter</a> font, licensed under the <a href="https://openfontlicense.org" rel="noopener">SIL Open Font License 1.1</a></li>
+<li><a href="https://github.com/naptha/tesseract.js" rel="noopener">Tesseract.js</a> for text scanning, licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache License 2.0</a></li>
 </ul>
 
 <h2>Contact</h2>

@@ -43,11 +43,21 @@ a{color:inherit}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 
 /* frosted glass */
-.glass,.pills .k-soc{background:var(--glass);border:1px solid var(--rim);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(90,70,40,.07)}
-.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
-.pills .k-soc{width:44px;height:44px;border-radius:50%}
+.glass,.pills .k-soc,.k-mailpill{background:var(--glass);border:1px solid var(--rim);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(90,70,40,.07)}
+.pills{display:grid;grid-template-columns:repeat(var(--soc-n,8),auto);justify-content:center;column-gap:4px;row-gap:10px;margin-top:18px} /* a grid, so the email pill below spans exactly the width of the icon row */
+.pills .k-soc{grid-row:1}
+.pills .k-soc{width:34px;height:34px;min-width:34px;min-height:34px;border-radius:50%} /* nine icons on one row on a phone */
+.pills .k-soc svg{width:16px;height:16px}
 .pills .k-soc svg{width:18px;height:18px}
-@media(max-width:359px){.pills{gap:6px}.pills .k-soc{width:42px;height:42px;min-width:42px;min-height:42px}} /* six buttons still fit on one row */
+/* email: its own softly rounded pill, centred under the icons */
+.k-mailrow{grid-row:2;grid-column:1/-1;display:flex;width:0;min-width:100%} /* adds no width of its own, then stretches to the icon row */
+.k-mailpill{display:flex;flex:1;justify-content:center;align-items:center;gap:8px;min-height:40px;padding:0 18px 0 15px;border-radius:14px;color:inherit;text-decoration:none;font:inherit;font-size:14px;letter-spacing:.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}
+.k-mailpill.is-copied span{font-weight:600}
+.k-mailpill svg{width:16px;height:16px;flex:none;opacity:.8}
+.k-mailpill span{overflow-wrap:anywhere}
+@media(hover:hover){.k-mailpill:hover{transform:translateY(-1px)}}
+.k-mailpill:active{transform:scale(.97)}
+@media(max-width:359px){.pills{column-gap:2px}.pills .k-soc{width:30px;height:30px;min-width:30px;min-height:30px}.pills .k-soc svg{width:14px;height:14px}} /* all nine still fit on one row */
 
 .lab{margin:34px 0 10px;text-align:center;font-size:14px;font-weight:600;color:var(--muted)}
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
@@ -225,7 +235,7 @@ footer p{margin:4px 0 0}
       <div class="av rise" data-av style="--d:250ms"></div>
       <h1 class="name rise" data-t="person.name" style="--d:350ms"></h1>
       <p class="bio rise" data-t="person.bio" style="--d:450ms"></p>
-      <div class="pills rise" data-soc style="--d:550ms"></div>
+      <div class="pills rise" data-soc="mailpill" style="--d:550ms"></div>
     </div>
   </header>
 
@@ -268,7 +278,7 @@ footer p{margin:4px 0 0}
   </main>
 
   <footer>
-    <div class="foot"><a data-contact>Contact</a><a data-privacy>Privacy policy</a><a data-credits>Credits</a></div>
+    <div class="foot"><a data-contact>Contact</a><a data-privacy>Privacy policy</a><a data-terms>Terms</a><a data-credits>Credits</a></div>
     <p data-t="footer.credit"></p>
   </footer>
 </div>

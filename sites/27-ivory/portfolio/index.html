@@ -13,7 +13,7 @@ img{display:block;width:100%;height:100%}
 section a{position:absolute;display:block}
 .back{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:10;transform:translateX(-50%);padding:12px 26px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#1d1d1f;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.16);transition:transform .15s ease}
 .back:active{transform:translateX(-50%) scale(.97)}
-main{padding-bottom:80px}
+main{padding-top:6px;padding-bottom:80px} /* same 6px gap above the first page as between pages */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>

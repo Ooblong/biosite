@@ -19,6 +19,9 @@
     youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
     facebook: '<path d="M13.5 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21z" fill="currentColor"/>',
     email: '<rect x="3" y="5.5" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7.5 8 5.5 8-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    linkedin: '<circle cx="6.1" cy="6.4" r="1.75" fill="currentColor"/><rect x="4.7" y="9.3" width="2.8" height="9.9" rx=".4" fill="currentColor"/><path d="M10.2 9.3h2.7v1.4c.5-.9 1.7-1.7 3.3-1.7 3 0 3.7 1.9 3.7 4.5v5.7h-2.8v-5.1c0-1.3-.3-2.4-1.7-2.4s-2.1 1-2.1 2.5v5h-2.8Z" fill="currentColor"/>',
+    threads: '<path d="M17 8.6C16.1 6.4 14.3 5 12 5c-3.9 0-6.5 2.9-6.5 7s2.6 7 6.5 7c3 0 5.2-1.6 5.8-4 .7-2.9-1.4-5-4.9-5-2.5 0-4 1.2-4 2.9 0 1.5 1.3 2.6 3.1 2.6 2.6 0 4-2 3.7-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    x: '<path d="M4.2 4h4.3l11.3 16h-4.3Z" fill="currentColor"/><path d="M19.2 4.3l-6 6.7M10.8 13.2 4.8 19.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     pinterest: '<path transform="translate(2.6 2.6) scale(.783)" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" fill="currentColor"/>' // Pinterest logo mark (Simple Icons, CC0), scaled to sit like the other icons
   };
   const icon = (id, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || ''}</svg>`;
@@ -66,12 +69,37 @@
   }
   function socials(el) {
     const labelled = el.dataset.soc === 'label';
-    el.innerHTML = S.socials.map(s => {
+    // data-soc="mailpill": email leaves the icon row and shows as a pill with the address, on its own line below
+    const pill = el.dataset.soc === 'mailpill' && S.socials.find(s => /^mailto:/.test(s.url));
+    const list = pill ? S.socials.filter(s => s !== pill) : S.socials;
+    const addr = pill ? pill.url.replace(/^mailto:/, '').split('?')[0] : '';
+    el.innerHTML = list.map(s => {
       const inner = `${icon(s.id)}<span class="${labelled ? '' : 'k-vh'}">${esc(s.label)}</span>`;
       return s.url
         ? `<a class="k-soc" href="${esc(s.url)}"${/^mailto:/.test(s.url) ? '' : ' target="_blank" rel="noopener"'}>${inner}</a>` // email opens the mail app, not a new tab
         : `<button type="button" class="k-soc" data-unset="${esc(s.label)} link">${inner}</button>`;
-    }).join('');
+    }).join('') + (pill
+      ? `<div class="k-mailrow"><button type="button" class="k-mailpill" data-copy="${esc(addr)}" aria-label="Copy email address ${esc(addr)}">${icon(pill.id)}<span aria-live="polite">${esc(addr)}</span></button></div>`
+      : '');
+    if (!pill) return;
+    el.style.setProperty('--soc-n', list.length); // how many icon columns the pill should span
+    // tapping the pill copies the address (it doesn't open a mail app), then says so for a moment
+    const btn = el.querySelector('.k-mailpill'), txt = btn.querySelector('span');
+    let timer;
+    btn.addEventListener('click', async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(addr); ok = true; } catch (_) {
+        const t = document.createElement('textarea'); // fallback for older browsers
+        t.value = addr; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(t); t.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        t.remove();
+      }
+      txt.textContent = ok ? 'Email copied ✓' : addr;
+      btn.classList.toggle('is-copied', ok);
+      clearTimeout(timer);
+      timer = setTimeout(() => { txt.textContent = addr; btn.classList.remove('is-copied'); }, 1800);
+    });
   }
   function buildingLink(el) {
     if (S.building.url) { el.href = S.building.url; el.target = '_blank'; el.rel = 'noopener'; }
@@ -464,6 +492,7 @@
     $$('[data-demo]', root).forEach(el => { if (!el.firstChild) demo(el); });
     $$('[data-privacy]', root).forEach(a => { a.href = ROOT + 'privacy.html'; });
     $$('[data-credits]', root).forEach(a => { a.href = ROOT + 'privacy.html#credits'; });
+    $$('[data-terms]', root).forEach(a => { a.href = ROOT + 'privacy.html#terms'; });
     $$('[data-contact]', root).forEach(a => {
       if (S.footer.email) a.href = 'mailto:' + S.footer.email;
       else { a.href = '#'; a.dataset.unset = 'Contact email'; }

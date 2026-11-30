@@ -15,10 +15,13 @@ window.SITE = {
 
   socials: [
     { id: "instagram", label: "Instagram", url: "https://www.instagram.com/saisai.gonzalez/" },
+    { id: "threads",   label: "Threads",   url: "https://www.threads.com/@saisai.gonzalez" },
+    { id: "x",         label: "X",         url: "https://x.com/gonzalez_sairah" },
     { id: "tiktok",    label: "TikTok",    url: "https://www.tiktok.com/@saisaigonzalez" },
     { id: "youtube",   label: "YouTube",   url: "https://www.youtube.com/@saisai.creates" },
     { id: "facebook",  label: "Facebook",  url: "https://www.facebook.com/share/1DUgxLUCnJ/" },
     { id: "pinterest", label: "Pinterest", url: "https://www.pinterest.com/saisaigonzalezz/" },
+    { id: "linkedin",  label: "LinkedIn",  url: "https://www.linkedin.com/in/sairah-gonz%C3%A1lez/" },
     { id: "email",     label: "Email",     url: "mailto:sairahgonzalezz@gmail.com" }
   ],
 
@@ -29,7 +32,7 @@ window.SITE = {
     description: "Browse, search, filter and organise the photos and videos stored on your computer or external hard drive.",
     promise: "No cloud storage. No subscriptions.",
     compat: "Desktop only",
-    compatNote: "Works in Chrome or Edge on a computer (not on phones, Safari or Firefox). Needs internet the first time. Your photos stay on your computer: nothing is uploaded.",
+    compatNote: "Works on a computer in Chrome or Microsoft Edge (not on phones, Safari or Firefox). iPhone videos play best in Edge. Needs internet the first time. Your photos stay on your computer: nothing is uploaded.",
     screenshot: "",                   // TO ADD: real screenshot. Replaces the illustrative preview everywhere.
     details: []                       // TO ADD: your product details, one string per line
   },
@@ -130,13 +133,14 @@ window.SITE = {
     shine: "Free",                              // the word of the badge that is shiny gold
     title: "Your memories, beautifully organised.",
     intro: "A free desktop photo gallery app to rediscover and enjoy your favourite photographs.",
-    requirement: "Desktop app · Chrome or Edge",   // always visible, above the form
+    requirement: "Desktop only · Chrome or Microsoft Edge",   // always visible, above the form
     button: "Get my free app →",
     privacy: "Your photos stay on your computer.",
     detailsLabel: "Requirements & details",     // the expandable section under the form
     details: [
-      "Works in Chrome or Edge on a Windows or Mac computer. It doesn't run on phones or tablets, or in Safari or Firefox.",
-      "Needs an internet connection the first time you open it.",
+      "Works on desktop in Chrome or Microsoft Edge, on Windows or Mac. It doesn't run on phones or tablets, or in Safari or Firefox.",
+      "iPhone videos play best in Edge.",
+      "Needs an internet connection the first time (for fonts and HEIC photo conversion).",
       "Reads your photos straight from your computer or hard drive. Nothing is copied or uploaded.",
       "Arrives by email: tap the button in the email to open it."
     ],
@@ -156,6 +160,6 @@ window.SITE = {
 
   footer: {
     email: "sairahgonzalezz@gmail.com",
-    credit: "© 2026 Sairah González"
+    credit: "© 2026 Sairah González. All rights reserved."
   }
 };
