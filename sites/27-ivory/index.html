@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="/blog/writing.css">
 <style>
 /* Ivory: a portrait dissolving into warm ivory fog, with frosted-glass pills */
 :root{--ivory:#f4efe5;--cream:#ebe3d4;--sand:#dfd3bf;--ink:#2c271f;--muted:#776e60;--glass:rgba(255,252,246,.42);--rim:rgba(255,255,255,.7);
@@ -291,6 +292,25 @@ footer p{margin:4px 0 0}
       <div id="work"></div>
     </section>
 
+    <section class="card writing" id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title">Latest writing</h2>
+      <div class="stories" aria-live="polite" aria-atomic="true">
+      <!-- latest:start -->
+      <p class="empty-writing">My first article will appear here.</p>
+      <!-- latest:end -->
+      </div>
+      <div class="story-controls" hidden>
+        <button type="button" aria-label="Previous article">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M12 5.5 7.5 10 12 14.5"/></svg>
+        </button>
+        <div class="story-dots"></div>
+        <button type="button" aria-label="Next article">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M8 5.5 12.5 10 8 14.5"/></svg>
+        </button>
+      </div>
+      <a class="archive-link" href="/blog/">View all articles</a>
+    </section>
+
     <section class="card glass news" aria-labelledby="nh">
       <h2 id="nh">Get updates</h2>
       <p data-t="newsletter.intro"></p>
@@ -303,6 +323,7 @@ footer p{margin:4px 0 0}
     <p data-t="footer.credit"></p>
   </footer>
 </div>
+<script type="module" src="/blog/carousel.js"></script>
 <script src="../../shared/content.js"></script>
 <script src="../../shared/kit.js"></script>
 <script>

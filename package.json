@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "preview": "node dev/server.js" },
+  "scripts": {
+    "preview": "node dev/server.js",
+    "ivory": "node dev/server.js --ivory",
+    "blog": "node dev/blog.js"
+  },
   "engines": { "node": ">=18" }
 }

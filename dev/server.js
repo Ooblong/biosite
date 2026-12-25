@@ -20,6 +20,7 @@ const types = {
   '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.mp4': 'video/mp4'
 };
 const port = Number(process.env.PORT || 4173);
+const ivory = process.argv.includes('--ivory');
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -30,9 +31,20 @@ http.createServer(async (req, res) => {
     try { req.body = JSON.parse(raw || '{}'); } catch { req.body = {}; }
     return subscribe(req, res);
   }
-  let file = path.normalize(path.join(root, decodeURIComponent(url.pathname)));
+  let route;
+  try { route = decodeURIComponent(url.pathname); }
+  catch { res.writeHead(400); return res.end(); }
+  if (/[\\:]|\.\./.test(route)) { res.writeHead(400); return res.end(); }
+  if (ivory) {
+    if (['/', '/index.html', '/websites.html', '/portfolio'].includes(route) || route.startsWith('/portfolio/')) {
+      route = '/sites/27-ivory' + route;
+    } else if (!/^\/(shared\/|blog(?:\/|$)|privacy\.html$)/.test(route)) {
+      res.writeHead(404); return res.end('Not found');
+    }
+  }
+  let file = path.join(root, route);
   const rel = file.slice(root.length);
-  if (!file.startsWith(root) || /^[\\/](api|tools|dev|\.env|package\.json)/.test(rel)) { res.writeHead(403); return res.end(); }
+  if (!file.startsWith(root) || /^[\\/](api|tools|dev|writing|\.env|package\.json)/.test(rel)) { res.writeHead(403); return res.end(); }
   try {
     if ((await stat(file)).isDirectory()) {
       if (!url.pathname.endsWith('/')) { res.writeHead(301, { Location: url.pathname + '/' }); return res.end(); }
@@ -42,4 +54,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     res.end(body);
   } catch { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found'); }
-}).listen(port, () => console.log(`Gallery running: http://localhost:${port}`));
+}).listen(port, ivory ? '127.0.0.1' : undefined, () => console.log(`Preview running: http://localhost:${port}`));
